@@ -64,6 +64,10 @@ and the existing real-data release gates remain outstanding.
   retention and legal policies are approved.
 - Admin privacy-request updates require global `USER_SUPPORT`, a reason and
   audited transitions.
+- Account deletion must also delete the user's identity documents from private
+  storage. The existing deletion request only tracks the request; it does not
+  delete the account or documents. Deletion timing, backups and any legally
+  required exceptions remain subject to approved policy and implementation.
 - Let visitors/customers report listing, review or service concerns and
   suspected duplicates. Reports enter moderation with an auditable resolution
   path; resolving a report does not automatically change the target.

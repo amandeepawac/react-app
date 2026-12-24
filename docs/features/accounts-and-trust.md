@@ -87,6 +87,10 @@ professional-credential approval.
   grievance handling, private production Cloudflare R2 evidence storage with
   validated encryption and scoped access controls, and an incident/operations
   procedure. Bucket privacy alone does not satisfy the remaining gates.
+- Account deletion must include deletion of the user's identity documents from
+  private storage. This is not implemented by the current privacy-request
+  tracker. Define and approve deletion timing, backups and any legally required
+  exceptions, and validate failure handling before production processing.
 - Enforce an active `SELLER_VERIFICATION` grant and its location scope on
   every review, evidence access and decision; audit sensitive reads and
   transitions without recording document contents.

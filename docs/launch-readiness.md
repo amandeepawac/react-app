@@ -39,6 +39,10 @@ Approved baseline decisions:
   integration. This decision does not approve real-data processing; consent,
   dedicated production storage, retention, access, revocation and operational
   controls and their validation remain required.
+- **Account deletion:** Delete the user's identity documents from private
+  storage as part of account deletion. The current privacy-request workflow
+  tracks requests only; account and document deletion, timing, backup handling
+  and any legally required exceptions remain to be approved and implemented.
 - **Geography:** Initial launch is Pathankot only. Punjab-wide product scope is
   future expansion; district-level browsing is excluded. The current Pathankot
   catalog is not proof of Punjab-wide coverage.
