@@ -1,0 +1,63 @@
+# Public information pages
+
+Requirements for public home, about, FAQ, contact and team pages. These are P1
+where not approved for launch; current web status is in the
+[Web UI plan](../web-ui-plan.md).
+
+## Home and about
+
+- The home page is a localized marketplace landing page with search entry to
+  `/listings`, links to property/goods/service discovery, current public
+  inventory sections and clear calls to action. It must not invent inventory,
+  photos, metrics or trust claims.
+- Home search passes purpose, property type and locality (with Pathankot
+  defaults) to property discovery. Legacy root filter URLs redirect to
+  `/listings` preserving filter values, including explicit empty locations.
+- Featured selections are newest eligible public items, never paid placement,
+  endorsement or a new trust check unless explicitly approved later.
+- Missing photos use clearly labeled local illustrations, not fake listing
+  photos. Eligible real photos take precedence.
+- `/about` may present company vision/mission/approach only as approved copy.
+  Clearly label draft/placeholder content until confirmed.
+
+## FAQ
+
+- Explain available search filters/sorting, consented contact reveal, listing
+  moderation, seller identity/business checks and the required per-listing
+  owner/permission declaration. State that the portal does not verify ownership
+  or advertising authority and customers should check directly with sellers.
+- Describe public location/contact privacy and the status-only privacy-request
+  workflow.
+- Keep answers consistent with implemented behavior in Punjabi, English and
+  Hindi; never imply checks guarantee suitability or ownership.
+
+## Contact form
+
+- Public `/contact` has name, email and message fields validated by shared
+  contracts and sent through the rate-limited API to a configured admin inbox.
+- Success is shown only after the email provider accepts the message. Delivery
+  is disabled unless explicitly enabled after privacy/legal approval and inbox
+  configuration. Missing/unavailable configuration returns an unavailable state,
+  never success-shaped feedback.
+- Preserve recoverable values on failure and allow checking availability again
+  without clearing them. Explain that details are sent to support and warn
+  against sensitive information.
+- Contact messages are sent synchronously and are not stored or retried by the
+  application; timeout outcomes can be uncertain.
+
+## Team overview
+
+- Provide one public team page. Until approved real details exist, present
+  clearly labeled example profiles with generic placeholders. Do not present
+  sample names, roles, photos or credentials as facts.
+
+## Acceptance outcomes
+
+- Public pages link from shared navigation/footer where applicable and render
+  in Punjabi, English and Hindi.
+- Home search hands off correctly to `/listings`; legacy filters are preserved.
+- Placeholder illustrations/team/testimonial content are visibly labeled and
+  never imply real photos, endorsements or credentials.
+- Contact validation, failure retention, unavailable recheck and provider
+  acceptance work without claiming confirmed inbox delivery.
+- Pages follow the shared design system and responsive/accessibility standards.

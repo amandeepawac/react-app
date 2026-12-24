@@ -1,0 +1,44 @@
+{
+  "name": "@repo/db",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./generated": {
+      "types": "./dist/generated/prisma/client.d.ts",
+      "default": "./dist/generated/prisma/client.js"
+    }
+  },
+  "scripts": {
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:setup": "node scripts/setup-local-db.mjs",
+    "db:seed": "prisma db seed",
+    "db:seed:master": "node scripts/seed-master.mjs",
+    "db:seed:demo": "node scripts/seed-demo.mjs",
+    "db:seed:admin": "node scripts/seed-admin.mjs",
+    "db:reset": "node scripts/reset-local-db.mjs",
+    "db:studio": "prisma studio",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:validate": "prisma validate",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "dotenv": "18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "prisma": "7.10.1",
+    "typescript": "6.0.3"
+  }
+}

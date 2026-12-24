@@ -1,0 +1,245 @@
+# Architecture
+
+This document describes the current system. Product scope is in the
+[PRD](./PRD.md); detailed contracts are in [API](./API.md), [Database](./DATABASE.md)
+and the feature documents.
+
+## System overview
+
+The application is a pnpm/Turborepo modular monolith:
+
+```text
+Browser
+  └── apps/web (Next.js)
+        └── apps/api (NestJS, REST /api/v1)
+              └── packages/db (Prisma) ── PostgreSQL + PostGIS
+                    └── apps/worker (pg-boss outbox dispatcher)
+
+Shared packages:
+  packages/contracts  — Zod request/response schemas
+  packages/api-client — typed fetch client
+```
+
+The API owns authentication, authorization, validation and domain operations.
+The web app calls it only from server-only feature methods and Next.js server
+actions using `@repo/api-client` and shared contracts. Browser components never
+receive the API origin, session tokens or secrets.
+
+`packages/db` owns the Prisma schema, generated client, migrations, seed scripts
+and database helpers. `apps/worker` dispatches committed `OutboxEvent` records
+through PostgreSQL-backed pg-boss queues, expires listings and processes
+saved-search alerts.
+
+## Web application
+
+- `apps/web/src/app` contains thin route entrypoints in `(site)` and
+  `(protected)` route groups. Domain behavior lives in
+  `apps/web/src/features`.
+- Tailwind CSS v4, installed shadcn/ui `base-nova`/Base UI primitives and
+  semantic theme tokens implement the [design system](./design-system.md).
+  `next-themes` manages light/dark/system themes; `next-intl` manages Punjabi,
+  English and Hindi copy.
+- Public discovery and detail pages read the API on the server through
+  `@repo/api-client`. Client mutations use feature-owned server actions.
+  Server Actions return typed data/errors, never raw API responses or tokens.
+- Session cookies remain HttpOnly. The integration forwards API session cookies
+  and copies refreshed or cleared cookies back to the web origin. Browser
+  session refresh uses Web Locks to avoid concurrent refresh rotation.
+- Next.js Proxy checks cookie presence on protected routes and redirects to
+  `/login` or `/admin/login`; this is only an optimistic route gate. The API is
+  always authoritative for session, capability and grant checks.
+- Account and seller pages use a shared protected sidebar and workspace
+  layout. Seller navigation groups show only for `OWNER`/`DEALER` capabilities,
+  provider navigation only for `SERVICE_PROVIDER`; Account and Activity links
+  stay visible to every signed-in user. Administrator navigation is grant-aware. Public pages use a shared
+  header/footer with Home, Properties, Goods and Services discovery.
+- `API_BASE_URL` is server-only. The integration appends `/api/v1` if absent.
+  The web server signs the forwarded client IP with `AUTH_PROXY_SECRET`; the API
+  validates it before using the address for rate limits. Production ingress must
+  overwrite `X-Forwarded-For` with one validated client IP.
+- Public discovery defaults to Punjab and Pathankot. State/city choices use
+  `country-state-city`; localities are product-managed and scoped to the
+  selected location. Goods and service search state is URL-backed.
+
+## API composition
+
+`apps/api/src/app.module.ts` composes authentication, admin, profile,
+verification, listing, goods, provider-service and related modules with database
+infrastructure. The API uses:
+
+- A global `/api/v1` prefix.
+- A success envelope interceptor and Problem Details exception filter.
+- Typed transport-neutral domain errors mapped to HTTP statuses.
+- Zod validation and shared response schemas from `packages/contracts`.
+- Request IDs, structured logging and sensitive-header redaction.
+- Helmet, cookie parsing and credentialed CORS configured by `WEB_ORIGIN`.
+- Swagger UI at `/api/v1/docs` and OpenAPI JSON at `/api/v1/docs-json`.
+- Redis-backed shared rate-limit storage outside local development and tests;
+  local/test runs use process-local storage. Forwarded addresses are trusted
+  only from `TRUSTED_PROXIES`.
+
+See [API](./API.md) for routes, envelopes, authentication and feature rules.
+
+## Authentication and authorization
+
+Regular users authenticate with HTTP-only cookie sessions using access/refresh
+tokens. Refresh rotation retains a stable database session ID; access tokens
+are bound to the live session, so revocation invalidates them. Database time
+enforces expiry: regular sessions have 30-day idle and absolute limits; admin
+sessions have a 24-hour idle limit and 30-day absolute limit.
+
+Administrators use a separate email/password plus six-digit emailed-code flow.
+Admin routes check active session, permission, grant expiry and location scope
+inside database operations. `GET /admin/access/me` is informational only.
+Sensitive reads and transitions write transactional audit records where
+implemented. Admins cannot hold seller/provider capabilities.
+
+## Background processing
+
+Domain writes append `OutboxEvent` records in the same Prisma transaction. The
+worker polls pending rows, dispatches jobs through pg-boss and requires
+idempotent handlers registered in `apps/worker/src/handlers.ts`. Retries use
+backoff and move exhausted jobs to a dead-letter queue. A missing handler is
+treated as a failure, not silently discarded.
+
+The worker also:
+
+- Expires published or paused property and goods listings after their stored
+  lifetime and writes audit events.
+- Checks opted-in saved searches every minute and queues email digests for
+  newly published, currently eligible listings.
+
+Email delivery uses Resend when configured. Notifications omit customer contact
+details and message bodies. The public contact form differs: it sends
+synchronously through the API and is not stored or retried by the application.
+
+## Property listings
+
+Seller drafts are private to an active owner/dealer account. Draft creation and
+editing do not require verified phone/identity; submission requires verified
+phone, current verified identity, the seller's declaration that they own the
+property or have the owner's permission to advertise it, and at least one
+image. The declaration is versioned and timestamped but does not independently
+verify ownership or authority. Catalog references must be active. Draft
+mutations are audited without logging field values.
+
+Listing images are decoded, resized and re-encoded as JPEG, metadata-stripped,
+and stored in a private Cloudflare R2 bucket through its S3-compatible API.
+`S3ObjectStorageService` uses the configured HTTPS R2 endpoint, `auto` region
+and server-only API token credentials; it does not call unsupported
+public-access-block operations. Bucket privacy must be enforced in Cloudflare
+by keeping public access, `r2.dev` access and public custom domains disabled.
+`ListingImage` stores the object key, dimensions, order and cover status.
+Gallery responses issue short-lived signed GET URLs; public gallery access is
+limited to currently eligible published listings. R2 and PostgreSQL are not
+transactional; failed writes attempt cleanup and ambiguous outcomes require
+reconciliation. Local R2 setup is in
+[Cloudflare R2 local setup](./development/cloudflare-r2-local-setup.md).
+
+Listing moderation requires an active `LISTING_MODERATION` grant scoped to the
+listing city or globally. Approval publishes only after seller, phone,
+identity, declaration (or approved legacy evidence for historical submissions)
+and image prerequisites still pass. Publication sets the
+configured lifetime (60–90 days, default 90) and initial availability
+confirmation. Sellers can pause, confirm availability to resume, close as
+sold/rented/leased, or renew an expired listing to draft for resubmission.
+
+Duplicate candidates are generated on submission and material edits from
+location, category, normalized text, area and image hashes. Scores prioritize
+human review and never auto-reject. Matching revisions preserve historical
+decisions and appeals; pending appeals block new review generation for a pair.
+Confirmed duplicates require human review, and overturned appeals return the
+listing to moderation rather than publication.
+
+## Goods marketplace
+
+Goods use a separate `GoodsListing` model, versioned category attributes,
+sale/rental offers and dedicated seller, moderation, public search and enquiry
+routes. The category catalog is code-defined version 1 and is not yet
+administrable. Drafts are owner/dealer-scoped and audited. Submission requires
+current verified phone and a complete description; publication requires scoped
+human moderation and current seller eligibility.
+
+Published or paused goods expire after 90 days and are excluded from public
+reads when expired. Sellers can pause, resume after eligibility recheck,
+report sold/rented, and return expired or rejected items to draft for
+resubmission. Advisory duplicate suggestions compare pending goods with other
+pending, published or paused goods using normalized exact or similar titles;
+they never change status or block publication. Public product photos remain
+pending, while a separate consented phone-reveal enquiry flow is implemented.
+See [Goods marketplace requirements](./features/goods-marketplace.md).
+
+## Provider services and reviews
+
+Providers manage service drafts, categories, service areas and submission.
+Publication requires an active category, active service-area localities,
+current verified identity and scoped moderation. City-scoped moderators must
+cover every service-area locality; multi-city services require global scope.
+Public discovery returns only published services with active providers,
+categories and localities plus current identity verification. Services use UUID
+detail routes.
+
+Public service images are not supported. Service enquiries require
+authentication and explicit versioned consent to share the customer's profile
+name and verified contact details with the provider. Enquiries, consent, audit
+events, notifications and outbox records commit transactionally. Providers read
+only their own consented leads.
+
+Reviews support `USER`, `LISTING` and `SERVICE` contexts. A matching recorded
+listing or service enquiry is required; self-review is prevented and one review
+per customer/target is enforced by a database constraint. New reviews start
+pending, and public reads/aggregates include approved reviews only. Reports and
+review moderation require scoped moderation grants; resolving a report does not
+automatically change its target. Customer safety/content reports remain
+follow-on scope.
+
+## Customer activity
+
+- **Saved listings:** Authenticated users can save, list and remove listings;
+  saves are idempotent and responses omit listings no longer publicly eligible.
+- **Saved searches:** Criteria reuse public listing filters and require at least
+  one non-sort filter. Alerts default to `OFF`; opted-in daily/weekly digests
+  are delivered by the worker for newly published public matches.
+- **Viewing requests:** Customers request one to three future windows within 30
+  days; sellers confirm or decline their own listing requests; customers cancel
+  or complete. Requests are not reservations and expose no customer contact or
+  deposit collection.
+- **Listing enquiries:** Guests or signed-in customers submit name, E.164 phone,
+  optional email/message, affirmative consent and separate optional marketing
+  choice. The API stores the enquiry/consent transactionally before returning
+  the seller's verified phone and WhatsApp link. Seller lead reads and status
+  updates are owner-scoped. Per-phone limits and duplicate suppression apply.
+- **Privacy requests:** Authenticated accounts submit `ACCESS`, `CORRECTION`,
+  `DELETION`, `CONSENT_WITHDRAWAL` or `GRIEVANCE` requests and view status
+  history. Admins with global `USER_SUPPORT` can update status with a reason.
+  These routes track requests only and do not execute data operations.
+- **Admin workspace:** Grant-aware dashboard metrics, user suspend/reactivate,
+  privacy queue, verification/authority review, listing/goods/service/report/
+  review/duplicate moderation, catalog configuration and phone-verification
+  queue. Sensitive actions write audit records; an admin audit-log query API/UI
+  is not implemented. See [API](./API.md).
+
+## Verification foundations
+
+Phone verification for MVP is admin-assisted manual verification: users submit
+an Indian mobile number, a global `USER_SUPPORT` admin verifies reachability
+outside the platform and approves or rejects with a reason. Automated OTP
+providers are deferred.
+
+Identity/business verification document upload and the legacy listing-authority
+evidence flow use private S3-compatible storage and remain disabled by default.
+In local development/test, verification files can use a separate
+`verification-documents/` prefix in the private R2 bucket. The upload rejects
+Aadhaar, validates file signatures and size, and provides short-lived reviewer
+URLs. Real document processing remains gated on privacy/legal and operational
+requirements. Final identity approval remains disabled.
+
+## Development topology
+
+Web defaults to `http://localhost:3000`; API defaults to
+`http://localhost:3001`. PostgreSQL with PostGIS is required; local database
+commands require loopback URLs. The API reads `apps/.env` or its process
+environment; local tooling also loads the root `.env`. See the root
+[README](../README.md) for setup and validation commands, and
+[Launch readiness](./launch-readiness.md) for deployment constraints and open
+gates.

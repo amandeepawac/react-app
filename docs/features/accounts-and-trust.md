@@ -1,0 +1,99 @@
+# Accounts and trust requirements
+
+Requirements for accounts, sessions, capabilities and seller trust. Current API
+behavior is in [API](../API.md); web status is in the
+[Web UI plan](../web-ui-plan.md).
+
+## Accounts and roles
+
+- **ACC-01 — One account:** A customer may add `OWNER`, `DEALER` or
+  `SERVICE_PROVIDER` capabilities without creating another account. Customer
+  browsing, saving and enquiries remain available.
+- **ACC-02 — Privileged access:** `ADMIN` is invitation/seed-only, cannot be
+  self-assigned and cannot coexist with seller/provider capabilities. Admins
+  are provisioned offline, never self-assigned.
+- **ACC-03 — Ownership:** Enforce ownership and role checks on the server for
+  every mutation. Capability changes and sensitive admin reads/writes are
+  auditable.
+- **ACC-04 — Admin scope:** Admin access follows least privilege and may be
+  limited to country/state/city. Enforce scope in queries and mutations, not
+  only in the interface. City grants never authorize global-only operations.
+- **ACC-05 — Profiles:** Seller profiles have unique public usernames. Collect
+  only information needed to display and operate a profile.
+- **ACC-06 — Sessions:** Use secure HTTP-only cookies, short-lived access
+  credentials, refresh rotation and revocation. Admin access requires password
+  plus a single-use emailed six-digit code. Regular sessions have 30-day idle
+  and absolute limits; admin sessions have 24-hour idle and 30-day absolute
+  limits. Revocation invalidates access and refresh credentials. Password
+  changes preserve the current session, revoke others and invalidate reset
+  links.
+- **ACC-07 — Mobile verification:** Sellers must verify an Indian mobile number
+  before publishing. For the MVP this is admin-assisted manual verification
+  (`MANUAL`): users submit a number, a global `USER_SUPPORT` admin verifies
+  reachability outside the platform and approves or rejects with a reason.
+  The account form, status and history are centralized at
+  `/account/mobile-verification`, linked from Account and Seller onboarding.
+  `FIREBASE`/`WHATSAPP` providers remain schema extensibility only; no
+  automated OTP integration is active. Phone verification does not certify
+  identity, ownership or authority to advertise a property.
+
+New passwords are 8–128 characters and require an ASCII uppercase letter,
+lowercase letter, digit and punctuation symbol. Existing passwords remain valid
+for sign-in. Non-enumerating responses are used for registration and password
+reset. Server-side authorization is always authoritative.
+
+## Verification and evidence policy
+
+Identity, dealer-business, seller declarations and professional credential
+checks remain separate dimensions; account capabilities do not imply all
+checks. Dealer-business approval does not authorize every listing. For each
+listing, the owner or dealer must declare ownership or permission from the
+owner to advertise. PunjabAcres does not independently verify that declaration
+or take responsibility for a sale; customers should check property details and
+documents directly with the seller.
+
+- Do not accept Aadhaar. Accept only configured document types approved by
+  applicable policy.
+- Accept only exact labels: **Identity Verified** and
+  **Dealer Business Checked**. Never imply verification proves title,
+  ownership or legality. Do not label a seller declaration as verified
+  authority.
+- Keep evidence private. Restrict reviewer access, use short-lived access links,
+  audit views/downloads and never expose documents publicly.
+- Record check type, evidence type, reviewer, result, decision date, expiry and
+  rejection reason. Rejections require a reason and resubmission path.
+- Require a fresh seller declaration on every listing submission. Preserve any
+  legacy authority evidence privately for existing records and review history.
+- Define consent, retention, deletion and grievance handling before processing
+  real verification documents. Local identity document uploads use private R2
+  storage when explicitly enabled; production processing remains gated.
+  Identity approval remains disabled until release gates are met.
+
+## Seller onboarding
+
+1. Register, verify email, create a profile and add seller capability.
+2. Verify a phone number and, where required, submit permitted identity/business
+   evidence.
+3. For each listing, declare ownership or permission from the owner to
+   advertise it.
+4. Complete listing details/photos and submit for moderation.
+5. Publish only after seller eligibility, declaration, content and moderation
+   checks pass. The declaration is not independent proof of ownership or
+   authority.
+
+Provider onboarding follows the equivalent service rules in
+[Services and growth](./services-and-growth.md). Local demo accounts in
+[Database](../DATABASE.md#local-demo-accounts) are synthetic examples, not real
+checks. See [Listings and discovery](./listings-and-discovery.md) for listing
+lifecycle requirements.
+
+## Acceptance outcomes
+
+- A user cannot grant themselves admin roles, capabilities or another seller's
+  resources.
+- An unverified seller cannot publish; identity approval alone cannot satisfy
+  listing-specific authority.
+- Public labels accurately describe the check and date; expired/revoked evidence
+  is not shown as current.
+- Unauthorized users cannot obtain verification files or signed access links.
+- Admin actions and sensitive evidence access have audit records.
