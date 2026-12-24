@@ -12,13 +12,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { sellerOnboardingApi } from "@/features/seller-onboarding/lib/seller-onboarding-api";
-import { hasCurrentVerifiedIdentity } from "../lib/provider-verification";
+import { hasCurrentVerifiedIdentity } from "@/features/services/lib/provider-verification";
 
 type Verification = VerificationListResponse["items"][number];
 
 const identityDocumentTypes = ["PAN", "VOTER_ID", "DRIVING_LICENCE", "PASSPORT"] as const;
 
-export function ProviderIdentityDocumentPanel({
+export function IdentityDocumentPanel({
   items,
   phoneVerified,
 }: {
@@ -60,7 +60,10 @@ export function ProviderIdentityDocumentPanel({
       }
       formRef.current?.reset();
       setConsent(false);
-      await queryClient.invalidateQueries({ queryKey: ["provider-onboarding-verifications"] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["provider-onboarding-verifications"] }),
+        queryClient.invalidateQueries({ queryKey: ["seller-verifications"] }),
+      ]);
     } catch {
       setError(true);
     } finally {

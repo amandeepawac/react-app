@@ -28,6 +28,29 @@ the [Web UI plan](../web-ui-plan.md).
   data. A valid enquiry targets a published listing and is not marked spam or a
   duplicate. Pricing/pilot reporting uses defined windows and owners.
 
+### Admin enquiry access
+
+The admin portal shows the customer and receiving owner/dealer account,
+listing, response status and enquiry time. It is limited to global
+`USER_SUPPORT` administrators and to new
+enquiries submitted with an updated notice explicitly covering authorized
+admin access. Existing enquiries collected under the seller-only notice must
+not become visible through this workflow. Goods and service enquiries are not
+included in this request.
+
+The API is disabled by default; production enablement remains subject to the
+real-data release gates. It records a separate admin-access consent flag for new submissions using
+the updated notice; existing rows default to false even if they contain the
+same notice version. The notice is localized in Punjabi, English and Hindi.
+The API enforces the consent version and current grant server-side and audits
+sensitive reads without recording contact details or messages. The admin
+response excludes phone numbers, emails and message bodies. Seller capability
+labels reflect current roles, not necessarily roles at enquiry time.
+Duplicate suppression must not make an older enquiry eligible merely because a later request uses the new
+notice. Test unauthorized and expired grants, old and new consent versions,
+duplicate submissions, pagination and audit failures. Legal/privacy review
+and the existing real-data release gates remain outstanding.
+
 ## Privacy requests and reports
 
 - Explain enquiry/verification data purpose, access, retention and support
