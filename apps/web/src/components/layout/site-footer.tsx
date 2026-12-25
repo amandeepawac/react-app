@@ -7,6 +7,7 @@ export async function SiteFooter({ fullWidth = false }: Readonly<{ fullWidth?: b
   const t = await getTranslations("Footer");
   const authT = await getTranslations("Auth");
   const goodsT = await getTranslations("GoodsPublic");
+  const publicT = await getTranslations("PublicPages");
   const servicesT = await getTranslations("Services");
   const year = new Date().getFullYear();
   const linkClassName =
@@ -31,6 +32,9 @@ export async function SiteFooter({ fullWidth = false }: Readonly<{ fullWidth?: b
             </span>
             <span>{authT("brand")}</span>
           </Link>
+          <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
+            {publicT("heroVisualDescription")}
+          </p>
         </div>
 
         <nav aria-label={t("discover")} className="flex flex-col items-start gap-3">
