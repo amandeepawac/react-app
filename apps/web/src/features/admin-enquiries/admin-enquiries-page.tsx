@@ -11,7 +11,13 @@ export async function AdminEnquiriesPage() {
   return (
     <section className="flex w-full flex-col gap-6">
       <WorkspacePageHeader title={t("title")} description={t("description")} />
-      {allowed ? <AdminEnquiriesWorkspace /> : <Alert role="alert"><AlertDescription>{t("accessDenied")}</AlertDescription></Alert>}
+      {allowed ? (
+        <AdminEnquiriesWorkspace />
+      ) : (
+        <Alert role="alert">
+          <AlertDescription>{t("accessDenied")}</AlertDescription>
+        </Alert>
+      )}
     </section>
   );
 }

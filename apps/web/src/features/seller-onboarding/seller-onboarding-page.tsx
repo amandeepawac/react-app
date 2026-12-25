@@ -139,8 +139,8 @@ export function SellerOnboardingPage() {
           <VerificationStatuses items={verificationQuery.data.items} />
         )}
       </div>
-      {verificationQuery.data && (
-        phoneVerificationQuery.isPending ? (
+      {verificationQuery.data &&
+        (phoneVerificationQuery.isPending ? (
           <div role="status" aria-label={t("loading")}>
             <Skeleton className="h-40 w-full rounded-xl" />
           </div>
@@ -151,8 +151,7 @@ export function SellerOnboardingPage() {
             items={verificationQuery.data.items}
             phoneVerified={phoneVerificationQuery.data.status === "VERIFIED"}
           />
-        )
-      )}
+        ))}
     </SellerOnboardingFrame>
   );
 }

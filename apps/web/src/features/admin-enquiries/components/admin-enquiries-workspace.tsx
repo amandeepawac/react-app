@@ -77,7 +77,11 @@ export function AdminEnquiriesWorkspace() {
                   </div>
                   <div>
                     <dt className="text-muted-foreground">{t("createdAt")}</dt>
-                    <dd>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(item.createdAt))}</dd>
+                    <dd>
+                      {new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(
+                        new Date(item.createdAt),
+                      )}
+                    </dd>
                   </div>
                 </dl>
               </CardContent>
@@ -90,7 +94,12 @@ export function AdminEnquiriesWorkspace() {
           {t("previous")}
         </Button>
         <span className="text-sm">{t("page", { page })}</span>
-        <Button type="button" variant="outline" disabled={!query.data.hasMore} onClick={() => setPage((value) => value + 1)}>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={!query.data.hasMore}
+          onClick={() => setPage((value) => value + 1)}
+        >
           {t("next")}
         </Button>
       </nav>

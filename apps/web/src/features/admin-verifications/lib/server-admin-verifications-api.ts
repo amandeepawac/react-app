@@ -15,10 +15,16 @@ import { apiClient } from "@/lib/server-api-client";
 export async function getAdminVerifications(query: AdminVerificationQueueQuery) {
   const parsed = adminVerificationQueueQuerySchema.parse(query);
   const params = new URLSearchParams({ page: String(parsed.page), pageSize: String(parsed.pageSize) });
-  return apiClient.request(`admin/verifications?${params}`, adminVerificationQueueResponseSchema, { cache: "no-store" });
+  return apiClient.request(`admin/verifications?${params}`, adminVerificationQueueResponseSchema, {
+    cache: "no-store",
+  });
 }
 
-export async function decideAdminVerification(id: unknown, decision: "start-review" | "approve" | "reject", reason?: unknown) {
+export async function decideAdminVerification(
+  id: unknown,
+  decision: "start-review" | "approve" | "reject",
+  reason?: unknown,
+) {
   const parsedId = adminVerificationIdSchema.parse({ id }).id;
   const body = decision === "reject" ? JSON.stringify(adminVerificationRejectSchema.parse({ reason })) : undefined;
   return apiClient.request(`admin/verifications/${parsedId}/${decision}`, adminVerificationDecisionResponseSchema, {

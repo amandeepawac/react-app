@@ -63,7 +63,12 @@ export function AdminVerificationsWorkspace({ documentError }: { documentError: 
           {t("previous")}
         </Button>
         <span className="text-sm">{t("page", { page })}</span>
-        <Button type="button" variant="outline" disabled={!query.data.hasMore} onClick={() => setPage((value) => value + 1)}>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={!query.data.hasMore}
+          onClick={() => setPage((value) => value + 1)}
+        >
           {t("next")}
         </Button>
       </nav>
@@ -144,7 +149,11 @@ function VerificationCard({ item }: { item: Verification }) {
           </Alert>
         )}
         {item.status === "PENDING" ? (
-          <Button type="button" disabled={mutation.isPending} onClick={() => mutation.mutate({ decision: "start-review" })}>
+          <Button
+            type="button"
+            disabled={mutation.isPending}
+            onClick={() => mutation.mutate({ decision: "start-review" })}
+          >
             {mutation.isPending ? t("working") : t("startReview")}
           </Button>
         ) : (
@@ -156,10 +165,18 @@ function VerificationCard({ item }: { item: Verification }) {
             {item.verificationType === "IDENTITY" && (
               <div className="space-y-2">
                 <label className="flex items-start gap-2 text-sm">
-                  <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.currentTarget.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={confirmed}
+                    onChange={(event) => setConfirmed(event.currentTarget.checked)}
+                  />
                   <span>{t("confirmReviewed")}</span>
                 </label>
-                <Button type="button" disabled={!confirmed || mutation.isPending} onClick={() => mutation.mutate({ decision: "approve" })}>
+                <Button
+                  type="button"
+                  disabled={!confirmed || mutation.isPending}
+                  onClick={() => mutation.mutate({ decision: "approve" })}
+                >
                   {mutation.isPending ? t("working") : t("approve")}
                 </Button>
               </div>
@@ -192,5 +209,9 @@ function VerificationCard({ item }: { item: Verification }) {
 function OpenDocumentButton() {
   const t = useTranslations("AdminVerifications");
   const { pending } = useFormStatus();
-  return <Button type="submit" variant="outline" disabled={pending}>{pending ? t("opening") : t("openDocument")}</Button>;
+  return (
+    <Button type="submit" variant="outline" disabled={pending}>
+      {pending ? t("opening") : t("openDocument")}
+    </Button>
+  );
 }

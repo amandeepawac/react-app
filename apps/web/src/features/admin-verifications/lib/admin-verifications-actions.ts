@@ -1,7 +1,11 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { adminVerificationActionSchema, adminVerificationIdSchema, adminVerificationQueueQuerySchema } from "@repo/contracts";
+import {
+  adminVerificationActionSchema,
+  adminVerificationIdSchema,
+  adminVerificationQueueQuerySchema,
+} from "@repo/contracts";
 import { runApiAction } from "@/lib/api-action-result";
 import { decideAdminVerification, getAdminVerifications, getReviewDocumentUrl } from "./server-admin-verifications-api";
 
@@ -17,7 +21,9 @@ export async function decideAdminVerificationAction(input: unknown) {
 }
 
 export async function openReviewDocumentAction(formData: FormData) {
-  const result = await runApiAction(() => getReviewDocumentUrl(adminVerificationIdSchema.parse({ id: formData.get("id") }).id));
+  const result = await runApiAction(() =>
+    getReviewDocumentUrl(adminVerificationIdSchema.parse({ id: formData.get("id") }).id),
+  );
   if (!result.ok) redirect("/admin/verifications?documentError=1");
   redirect(result.data.url);
 }

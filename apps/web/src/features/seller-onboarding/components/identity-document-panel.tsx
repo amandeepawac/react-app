@@ -18,13 +18,7 @@ type Verification = VerificationListResponse["items"][number];
 
 const identityDocumentTypes = ["PAN", "VOTER_ID", "DRIVING_LICENCE", "PASSPORT"] as const;
 
-export function IdentityDocumentPanel({
-  items,
-  phoneVerified,
-}: {
-  items: Verification[];
-  phoneVerified: boolean;
-}) {
+export function IdentityDocumentPanel({ items, phoneVerified }: { items: Verification[]; phoneVerified: boolean }) {
   const t = useTranslations("ProviderOnboarding");
   const queryClient = useQueryClient();
   const formRef = useRef<HTMLFormElement>(null);

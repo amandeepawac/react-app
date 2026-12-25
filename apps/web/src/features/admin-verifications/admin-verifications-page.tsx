@@ -10,8 +10,18 @@ export async function AdminVerificationsPage({ documentError }: { documentError:
   return (
     <section className="flex w-full flex-col gap-6">
       <WorkspacePageHeader title={t("title")} description={t("description")} />
-      {allowed && <Alert><AlertDescription>{t("availability")}</AlertDescription></Alert>}
-      {allowed ? <AdminVerificationsWorkspace documentError={documentError} /> : <Alert role="alert"><AlertDescription>{t("accessDenied")}</AlertDescription></Alert>}
+      {allowed && (
+        <Alert>
+          <AlertDescription>{t("availability")}</AlertDescription>
+        </Alert>
+      )}
+      {allowed ? (
+        <AdminVerificationsWorkspace documentError={documentError} />
+      ) : (
+        <Alert role="alert">
+          <AlertDescription>{t("accessDenied")}</AlertDescription>
+        </Alert>
+      )}
     </section>
   );
 }

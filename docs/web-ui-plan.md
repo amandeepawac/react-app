@@ -53,7 +53,7 @@ keyboard, localization or legal-content acceptance.
 | WEB-14 | Admin sign-in, profile, password and grant-aware shell         | P0       | In progress | `/admin/login`, `/admin/profile`, `/admin/change-password`; complete mutation/session validation                                                                                                                                             |
 | WEB-15 | Admin support dashboard, user status and privacy queue         | P0       | In progress | `/admin`, `/admin/support`, `/admin/privacy-requests`; complete non-empty mutation and pagination validation                                                                                                                                 |
 | WEB-16 | Admin catalog configuration                                    | MVP      | In progress | `/admin/configuration/...`; complete create/edit/deactivate and scope validation                                                                                                                                                             |
-| WEB-17 | Identity, dealer-business and listing-authority review         | P0       | In progress | `/admin/verifications` and seller/provider identity upload; production evidence/approval controls, legal/privacy gates and end-to-end validation outstanding                                                                                |
+| WEB-17 | Identity, dealer-business and listing-authority review         | P0       | In progress | `/admin/verifications` and seller/provider identity upload; production evidence/approval controls, legal/privacy gates and end-to-end validation outstanding                                                                                 |
 | WEB-18 | Admin listing moderation and gallery                           | P0       | In progress | `/admin/listings`; complete non-empty review, photo and decision validation                                                                                                                                                                  |
 | WEB-19 | Admin duplicate candidate and seller-appeal review             | P0       | In progress | `/admin/duplicates/candidates`, `/admin/duplicates/appeals`; complete browser decision validation                                                                                                                                            |
 | WEB-20 | Admin reports and review moderation                            | MVP / P1 | In progress | `/admin/moderation/reports`, `/admin/moderation/reviews`; report workflows follow-on; complete decisions                                                                                                                                     |
@@ -98,23 +98,18 @@ remain gated by [launch readiness](./launch-readiness.md).
 
 ## Implementation rules
 
+- Follow the visual redesign direction in
+  [Copilot instructions](../.github/copilot-instructions.md); do not maintain
+  separate visual design rules in this status tracker.
 - Keep route files thin under `apps/web/src/app`; domain behavior belongs in
-  `apps/web/src/features`. Reuse shared components, semantic tokens, Geist Sans
-  (and Geist Mono only for tabular/technical values), and `next-intl` copy in
-  Punjabi, English and Hindi.
+  `apps/web/src/features`. Keep user-facing copy in Punjabi, English and Hindi.
 - Use feature-owned server actions or server-only feature methods with
   `@repo/api-client` and `@repo/contracts`. Never expose API URLs, cookies,
   tokens, private contact details or evidence to browser state.
-- Use the shared `WorkspacePage` canvas for authenticated workspace content so
-  seller, provider and account routes keep consistent gutters and vertical
-  rhythm. Build page-specific content from the installed shadcn/ui components.
-- Preserve accessible responsive layouts, keyboard controls, loading, empty,
-  validation, failure, disabled and permission states. Do not invent listings,
-  photos, activity or trust claims.
+- Preserve loading, empty, validation, failure, disabled and permission states.
+  Do not invent listings, photos, activity or trust claims.
 - Reuse React Query, nuqs, React Hook Form and Zod patterns. Use shared
-  `WorkspaceHeader`/`WorkspacePageHeader` for protected areas and the shared
-  Combobox for choice fields. Dialogs do not close on outside click or Escape;
-  destructive actions require confirmation.
+  components and feature patterns where already established.
 - Update this table and relevant feature/architecture/API docs when behavior or
   implementation status changes.
 

@@ -1,10 +1,6 @@
 import { Controller, Get, Header, UseGuards } from "@nestjs/common";
 import { ApiForbiddenResponse, ApiOperation, ApiTags, ApiUnauthorizedResponse } from "@nestjs/swagger";
-import {
-  adminEnquiryListResponseSchema,
-  sellerEnquiryQuerySchema,
-  type SellerEnquiryQuery,
-} from "@repo/contracts";
+import { adminEnquiryListResponseSchema, sellerEnquiryQuerySchema, type SellerEnquiryQuery } from "@repo/contracts";
 import { AdminEnquiriesService } from "@/admin/admin-enquiries.service.js";
 import { AccessTokenGuard } from "@/auth/access-token.guard.js";
 import { CurrentUser } from "@/auth/current-user.decorator.js";
@@ -24,7 +20,10 @@ export class AdminEnquiriesController {
   @ApiZodResponse(adminEnquiryListResponseSchema)
   @ApiUnauthorizedResponse({ description: "Authentication is required." })
   @ApiForbiddenResponse({ description: "An administrator session is required." })
-  list(@CurrentUser() principal: AuthPrincipal, @ApiValidatedQuery(sellerEnquiryQuerySchema) query: SellerEnquiryQuery) {
+  list(
+    @CurrentUser() principal: AuthPrincipal,
+    @ApiValidatedQuery(sellerEnquiryQuerySchema) query: SellerEnquiryQuery,
+  ) {
     return this.enquiries.list(principal, query);
   }
 }
