@@ -90,7 +90,11 @@ export function ChangePasswordPage({
   return (
     <PageContainer className={pageClassName}>
       <WorkspacePageHeader title={t("title")} description={t("description")} />
-      <Card className="w-full">
+      <Card
+        className={
+          admin ? "w-full max-w-3xl rounded-xl border-border/70 bg-card shadow-none" : "w-full"
+        }
+      >
         <CardHeader>
           <CardTitle>{t("title")}</CardTitle>
           <CardDescription>{t("sessionNotice")}</CardDescription>
