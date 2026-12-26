@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 
 import { AuthModule } from "@/auth/auth.module.js";
+import { WorkerApiKeyGuard } from "@/auth/worker-api-key.guard.js";
 import { DatabaseModule } from "@/infrastructure/database/database.module.js";
 import { RateLimitModule } from "@/infrastructure/rate-limit/rate-limit.module.js";
 import { S3ObjectStorageModule } from "@/infrastructure/storage/s3-object-storage.module.js";
@@ -15,6 +16,7 @@ import { ListingEnquiriesController } from "@/listings/listing-enquiries.control
 import { ListingEnquiriesService } from "@/listings/listing-enquiries.service.js";
 import { ListingImagesController } from "@/listings/listing-images.controller.js";
 import { ListingImagesService } from "@/listings/listing-images.service.js";
+import { InternalListingMediaCleanupController } from "@/listings/internal-listing-media-cleanup.controller.js";
 import { ListingPublicationController } from "@/listings/listing-publication.controller.js";
 import { ListingPublicationService } from "@/listings/listing-publication.service.js";
 import { ListingReportsController } from "@/listings/listing-reports.controller.js";
@@ -45,6 +47,7 @@ import { VerificationsModule } from "@/verifications/verifications.module.js";
     ListingAuthorizationsController,
     ListingPublicationController,
     ListingImagesController,
+    InternalListingMediaCleanupController,
     ListingEnquiriesController,
     ListingDuplicatesController,
     ListingReportsController,
@@ -61,6 +64,7 @@ import { VerificationsModule } from "@/verifications/verifications.module.js";
     PrismaListingAuthorizationsRepository,
     PrismaListingImagesRepository,
     ListingImagesService,
+    WorkerApiKeyGuard,
     ListingEnquiriesService,
     PrismaListingEnquiriesRepository,
     PrismaListingDuplicatesRepository,
