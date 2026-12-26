@@ -1,9 +1,10 @@
 "use client";
 
-import { ApiClientError } from "@repo/api-client";
+import type { UseQueryResult } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import type { UseQueryResult } from "@tanstack/react-query";
+
+import { ApiClientError } from "@repo/api-client";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,7 @@ export function CatalogPanel<T extends PaginatedResponse>({
   emptyMessage,
   loadingMessage,
   paginationLabel,
+  saved = false,
   children,
 }: Readonly<{
   title: string;
@@ -35,6 +37,7 @@ export function CatalogPanel<T extends PaginatedResponse>({
   emptyMessage: string;
   loadingMessage: string;
   paginationLabel: string;
+  saved?: boolean;
   children: ReactNode;
 }>) {
   const t = useTranslations("AdminConfiguration");
@@ -46,6 +49,7 @@ export function CatalogPanel<T extends PaginatedResponse>({
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5 p-4 sm:p-6">
+        {saved && <FormFeedback error={null} saved />}
         {children}
         {query.isPending && <LoadingRows label={loadingMessage} />}
         {query.isError && (

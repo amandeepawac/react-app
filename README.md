@@ -1,6 +1,6 @@
-# PunjabAcres
+# Grihzo
 
-A pnpm/Turborepo monorepo for the PunjabAcres property marketplace, with a
+A pnpm/Turborepo monorepo for the Grihzo property marketplace, with a
 Next.js web app, NestJS API, Prisma/PostgreSQL + PostGIS and a pg-boss worker.
 
 ## Workspace
@@ -84,6 +84,19 @@ handlers must be idempotent because delivery is at least once.
 Verification-document workflows and contact-form delivery are disabled by
 default and restricted to approved environments. Use synthetic data until the
 legal/privacy gates in [Launch readiness](docs/launch-readiness.md) are met.
+
+## Commit hooks and imports
+
+The root `prepare` script enables Husky after dependencies are installed.
+Run `pnpm lint:staged` to check staged files manually. Run `pnpm sort:imports`
+from the repository root to sort imports across all apps. The pre-commit hook runs
+Oxlint fixes for staged app files, then formats supported staged files with
+Prettier. lint-staged preserves unstaged changes.
+
+The shared Oxlint configuration sorts imports with side-effect imports
+preserved first, followed by Node built-ins, npm packages, workspace packages
+and `@/` aliases, then relative imports. Update
+`packages/oxlint-config/base.ts` to change the grouping for all apps.
 
 ## Validation
 

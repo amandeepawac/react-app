@@ -1,17 +1,20 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+
 import { goodsPublicListQuerySchema } from "@repo/contracts";
+import { MarketplaceCardArrowLink, marketplaceCardTitleLinkClassName } from "@/components/marketplace/card-arrow-link";
 import { MarketplacePlaceholderImage } from "@/components/marketplace/placeholder-image";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { formatInrAmount } from "@/lib/format-inr";
-import { goodsFilterKeys, goodsSearchInput } from "./lib/goods-search";
-import { goodsDisplayDetails } from "./lib/goods-display-details";
-import { listPublicGoods } from "./lib/server-goods-api";
-import { GoodsSearchFilters } from "./goods-search-filters";
 import { PublicPageLayout } from "@/features/listings/components/public-page-layout";
+import { formatInrAmount } from "@/lib/format-inr";
+
+import { GoodsSearchFilters } from "./goods-search-filters";
+import { goodsDisplayDetails } from "./lib/goods-display-details";
+import { goodsFilterKeys, goodsSearchInput } from "./lib/goods-search";
+import { listPublicGoods } from "./lib/server-goods-api";
 
 export async function GoodsListPage({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
   const parsed = goodsPublicListQuerySchema.safeParse(goodsSearchInput(searchParams));
@@ -54,7 +57,10 @@ export async function GoodsListPage({ searchParams }: { searchParams: Record<str
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {results.items.map((item) => (
-              <Card key={item.id} className="gap-0 rounded-2xl border border-border/70 py-0 shadow-none ring-0">
+              <Card
+                key={item.id}
+                className="group/card gap-0 rounded-2xl border border-border/70 py-0 shadow-none ring-0 transition-colors hover:border-primary/40"
+              >
                 <MarketplacePlaceholderImage kind="goods" className="aspect-video" />
                 <CardContent className="space-y-3 p-5">
                   <div className="flex flex-wrap gap-2">
@@ -65,25 +71,31 @@ export async function GoodsListPage({ searchParams }: { searchParams: Record<str
                       {t(item.offer.type === "SALE" ? "forSale" : "forRent")}
                     </Badge>
                   </div>
-                  <h2 className="text-xl font-medium wrap-anywhere">
-                    <Link className="underline-offset-4 hover:underline" href={`/goods/${item.id}`}>
+                  <h2
+                    id={`goods-title-${item.id}`}
+                    className="text-xl leading-7 font-semibold tracking-tight wrap-anywhere"
+                  >
+                    <Link href={`/goods/${item.id}`} className={marketplaceCardTitleLinkClassName}>
                       {item.title}
                     </Link>
                   </h2>
                   <p className="text-sm text-muted-foreground wrap-anywhere">
                     {item.cityName}, {item.stateName}
                   </p>
-                  <div>
-                    <p className="text-sm text-muted-foreground">
-                      {t(item.offer.type === "SALE" ? "askingPrice" : "rentalRate")}
-                    </p>
-                    <p className="font-semibold tabular-nums">
-                      {formatInrAmount(
-                        item.offer.type === "SALE" ? item.offer.askingPriceInr : item.offer.priceInr,
-                        locale,
-                      )}
-                      {item.offer.type === "RENT" && ` / ${t(`periods.${item.offer.period}`)}`}
-                    </p>
+                  <div className="flex items-end justify-between gap-3">
+                    <div>
+                      <p className="text-sm text-muted-foreground">
+                        {t(item.offer.type === "SALE" ? "askingPrice" : "rentalRate")}
+                      </p>
+                      <p className="font-semibold tabular-nums">
+                        {formatInrAmount(
+                          item.offer.type === "SALE" ? item.offer.askingPriceInr : item.offer.priceInr,
+                          locale,
+                        )}
+                        {item.offer.type === "RENT" && ` / ${t(`periods.${item.offer.period}`)}`}
+                      </p>
+                    </div>
+                    <MarketplaceCardArrowLink href={`/goods/${item.id}`} titleId={`goods-title-${item.id}`} />
                   </div>
                   <dl className="grid gap-2 text-sm sm:grid-cols-2">
                     <div className="min-w-0">

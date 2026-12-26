@@ -1,6 +1,7 @@
 import { Compass, HeartHandshake, Sprout } from "lucide-react";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { PublicPageLayout } from "@/features/listings/components/public-page-layout";
@@ -39,7 +40,11 @@ export async function AboutPage() {
       </section>
       <div className="grid gap-x-8 border-y border-border py-10 md:grid-cols-3">
         {values.map(({ key, icon: Icon }) => (
-          <section key={key} aria-labelledby={`about-${key}`} className="space-y-4 border-t border-border py-6 first:border-t-0 md:border-t-0">
+          <section
+            key={key}
+            aria-labelledby={`about-${key}`}
+            className="space-y-4 border-t border-border py-6 first:border-t-0 md:border-t-0"
+          >
             <Icon className="size-5 text-primary" aria-hidden="true" />
             <h2 id={`about-${key}`} className="text-xl font-medium">
               {t(`${key}.title`)}

@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { City } from "country-state-city";
+import { Building2, ListChecks, MapPin } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { City } from "country-state-city";
+import { useEffect, useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
-import { Building2, ListChecks, MapPin } from "lucide-react";
+
 import { ApiClientError } from "@repo/api-client";
 import type { ListingDraftResponse } from "@repo/contracts";
 import { listingDraftInputSchema } from "@repo/contracts";
@@ -22,6 +23,7 @@ import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/
 import { Checkbox } from "@/components/ui/checkbox";
 import { FieldGroup } from "@/components/ui/field";
 import { isOwnFormFieldName } from "@/lib/is-own-form-field-name";
+
 import { sellerListingsApi } from "../lib/seller-listings-api";
 import { SellerDraftPhotos } from "./seller-draft-photos";
 
@@ -214,7 +216,7 @@ export function SellerListingForm({ draft }: { draft: ListingDraftResponse | nul
     (saveMutation.error.status === 400 || saveMutation.error.status === 422);
 
   return (
-    <div className="mx-auto grid w-full max-w-7xl items-start gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(20rem,0.8fr)]">
+    <div className="mx-auto grid w-full container items-start gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(20rem,0.8fr)]">
       <Card className="overflow-hidden rounded-xl border-border/80 bg-card shadow-none">
         <CardHeader className="border-b border-border px-5 py-5 sm:px-7">
           <h2 className="font-heading text-2xl font-medium tracking-tight">{t("propertyInformation")}</h2>

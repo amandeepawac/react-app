@@ -10,13 +10,15 @@ import {
   Search,
   Wrench,
 } from "lucide-react";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+
 import { MarketplacePlaceholderImage } from "@/components/marketplace/placeholder-image";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CarouselItem } from "@/components/ui/carousel";
+
 import { ContentCarousel } from "./content-carousel";
 import { HomeInventory } from "./home-inventory";
 import { HomeSearchForm } from "./home-search-form";
@@ -37,7 +39,7 @@ export async function HomePage() {
   const t = await getTranslations("PublicPages");
   return (
     <main className="min-w-0 flex-1 bg-background">
-      <div className="mx-auto max-w-7xl space-y-20 px-4 pb-16 pt-10 sm:space-y-24 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8">
+      <div className="mx-auto container space-y-20 px-4 pb-16 pt-10 sm:space-y-24 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8">
         <section aria-labelledby="home-title" className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="space-y-7">
             <p className="editorial-kicker flex items-center gap-2 text-primary">

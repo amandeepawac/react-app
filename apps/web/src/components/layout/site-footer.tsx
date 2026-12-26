@@ -1,6 +1,8 @@
+import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
-import { House } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { cn } from "@/lib/utils";
 
 export async function SiteFooter({ fullWidth = false }: Readonly<{ fullWidth?: boolean }>) {
@@ -19,22 +21,38 @@ export async function SiteFooter({ fullWidth = false }: Readonly<{ fullWidth?: b
       <div
         className={cn(
           "mx-auto grid w-full grid-cols-2 gap-x-8 gap-y-10 py-10 sm:grid-cols-3 sm:gap-x-10 sm:py-12 lg:grid-cols-[minmax(13rem,1.35fr)_repeat(3,minmax(0,1fr))] lg:gap-12",
-          fullWidth ? "px-4 sm:px-6 lg:px-8" : "max-w-7xl px-4 sm:px-6 lg:px-8",
+          fullWidth ? "px-4 sm:px-6 lg:px-8" : "container px-4 sm:px-6 lg:px-8",
         )}
       >
         <div className="col-span-2 sm:col-span-3 lg:col-span-1">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 rounded-md text-sm font-semibold tracking-tight text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            aria-label={authT("brand")}
+            className="inline-flex rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
-            <span className="flex size-9 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary">
-              <House className="size-[1.125rem]" strokeWidth={1.8} aria-hidden="true" />
-            </span>
-            <span>{authT("brand")}</span>
+            <BrandLogo className="h-12 w-24" />
           </Link>
-          <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
-            {publicT("heroVisualDescription")}
-          </p>
+          <p className="mt-2 max-w-xs text-sm leading-6 text-muted-foreground">{publicT("heroVisualDescription")}</p>
+          <address className="mt-2 flex flex-col gap-2 text-sm not-italic text-muted-foreground">
+            <p className="flex items-center gap-2">
+              <Mail className="size-4 shrink-0" aria-hidden="true" />
+              <a
+                href={`mailto:${t("dummySupportEmail")}`}
+                className="rounded-sm hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {t("dummySupportEmail")}
+              </a>
+            </p>
+            <p className="flex items-center gap-2">
+              <Phone className="size-4 shrink-0" aria-hidden="true" />
+              <a
+                href={`tel:${t("dummyContactNumber").replace(/\s/g, "")}`}
+                className="rounded-sm hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {t("dummyContactNumber")}
+              </a>
+            </p>
+          </address>
         </div>
 
         <nav aria-label={t("discover")} className="flex flex-col items-start gap-3">
@@ -47,6 +65,9 @@ export async function SiteFooter({ fullWidth = false }: Readonly<{ fullWidth?: b
           </Link>
           <Link href="/services" className={linkClassName}>
             {servicesT("browse")}
+          </Link>
+          <Link href="/dealers" className={linkClassName}>
+            {t("agentsDealers")}
           </Link>
         </nav>
 
@@ -74,16 +95,29 @@ export async function SiteFooter({ fullWidth = false }: Readonly<{ fullWidth?: b
           <Link href="/terms-and-conditions" className={linkClassName}>
             {t("termsAndConditions")}
           </Link>
+          <Link href="/grievance-redressal" className={linkClassName}>
+            {t("grievanceRedressal")}
+          </Link>
         </nav>
       </div>
       <div className="border-t border-border/60">
         <p
           className={cn(
-            "mx-auto w-full py-4 text-xs text-muted-foreground",
-            fullWidth ? "px-4 sm:px-6 lg:px-8" : "max-w-7xl px-4 sm:px-6 lg:px-8",
+            "mx-auto w-full py-4 text-center text-xs text-muted-foreground",
+            fullWidth ? "px-4 sm:px-6 lg:px-8" : "container px-4 sm:px-6 lg:px-8",
           )}
         >
-          {t("copyright", { year })}
+          {t.rich("copyright", {
+            year,
+            brand: (chunks) => (
+              <Link
+                href="/"
+                className="rounded-sm font-medium text-primary hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
         </p>
       </div>
     </footer>

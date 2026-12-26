@@ -1,6 +1,7 @@
 import { UserRound } from "lucide-react";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -13,7 +14,7 @@ export async function TeamPage() {
 
   return (
     <PublicPageLayout>
-      <header className="max-w-4xl space-y-4 border-b border-border pb-8">
+      <header className="space-y-4 border-b border-border pb-8">
         <Badge variant="outline">{t("sampleLabel")}</Badge>
         <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">{t("title")}</h1>
         <p className="max-w-2xl text-lg leading-8 text-muted-foreground">{t("description")}</p>

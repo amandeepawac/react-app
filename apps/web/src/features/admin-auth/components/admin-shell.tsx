@@ -1,12 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
-import { ApiClientError } from "@repo/api-client";
-import type { AdminAccessResponse, SessionResponse } from "@repo/contracts";
 import type { LucideIcon } from "lucide-react";
 import {
   ClipboardCheckIcon,
@@ -21,10 +15,18 @@ import {
   UsersIcon,
   WrenchIcon,
 } from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
+
+import { ApiClientError } from "@repo/api-client";
+import type { AdminAccessResponse, SessionResponse } from "@repo/contracts";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { WorkspaceHeader } from "@/components/layout/workspace-header";
-import { AdminUserMenu } from "@/features/admin-auth/components/admin-user-menu";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   Sidebar,
   SidebarContent,
@@ -38,8 +40,12 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from "@/components/ui/sidebar";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { AdminUserMenu } from "@/features/admin-auth/components/admin-user-menu";
 import { adminAuthApi } from "@/features/admin-auth/lib/admin-auth-api";
+import {
+  adminSessionActivityIntervalMs,
+  createAdminSessionMonitor,
+} from "@/features/admin-auth/lib/admin-session-monitor";
 
 type AdminGrant = AdminAccessResponse["grants"][number];
 
@@ -102,55 +108,40 @@ export function AdminShell({ grants, children }: Readonly<{ grants: AdminGrant[]
 
   useEffect(() => {
     sessionStorage.removeItem("admin-resume-attempted");
-    let active = true;
-    let pending = false;
-    let activity = false;
-    const recordActivity = () => {
-      activity = true;
-    };
-    const renew = async (includeActivity: boolean) => {
-      if (pending) return;
-      pending = true;
-      if (includeActivity) activity = false;
-      try {
-        const session = await adminAuthApi.refresh({ activity: includeActivity });
-        if (active) {
-          setUser(session.user);
-          setSessionError(false);
-        }
-      } catch (error) {
-        if (includeActivity) activity = true;
-        if (active && error instanceof ApiClientError && error.status === 401) {
-          router.replace("/admin/login");
-          router.refresh();
-        } else if (active) {
-          setSessionError(true);
-        }
-      } finally {
-        pending = false;
-      }
-    };
-    document.addEventListener("pointerdown", recordActivity);
-    document.addEventListener("keydown", recordActivity);
+    const monitor = createAdminSessionMonitor({
+      getSession: adminAuthApi.getSession,
+      refresh: (activity) => adminAuthApi.refresh({ activity }),
+      isUnauthorized: (error) => error instanceof ApiClientError && error.status === 401,
+      onSession: (session) => {
+        setUser(session.user);
+        setSessionError(false);
+      },
+      onExpired: () => {
+        queryClient.clear();
+        router.replace("/admin/login");
+        router.refresh();
+      },
+      onError: () => setSessionError(true),
+    });
     const resumeVisibleTab = () => {
-      if (document.visibilityState === "visible") void renew(false);
+      if (document.visibilityState === "visible") void monitor.load();
     };
+    document.addEventListener("pointerdown", monitor.recordActivity);
+    document.addEventListener("keydown", monitor.recordActivity);
     document.addEventListener("visibilitychange", resumeVisibleTab);
     const timer = window.setInterval(
-      () => {
-        if (activity && document.visibilityState === "visible") void renew(true);
-      },
-      4 * 60 * 1000,
+      () => monitor.tick(document.visibilityState === "visible"),
+      adminSessionActivityIntervalMs,
     );
-    void renew(false);
+    void monitor.load();
     return () => {
-      active = false;
-      document.removeEventListener("pointerdown", recordActivity);
-      document.removeEventListener("keydown", recordActivity);
+      monitor.dispose();
+      document.removeEventListener("pointerdown", monitor.recordActivity);
+      document.removeEventListener("keydown", monitor.recordActivity);
       document.removeEventListener("visibilitychange", resumeVisibleTab);
       window.clearInterval(timer);
     };
-  }, [router]);
+  }, [queryClient, router]);
 
   return (
     <SidebarProvider
@@ -165,15 +156,11 @@ export function AdminShell({ grants, children }: Readonly<{ grants: AdminGrant[]
         <SidebarHeader className="border-b border-sidebar-border/80 px-5 py-5">
           <Link
             href="/admin"
-            className="flex items-center gap-3 rounded-lg text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            aria-label={t("brand")}
+            className="flex flex-col items-start gap-2 rounded-lg text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
-              <ShieldCheckIcon className="size-4" aria-hidden="true" />
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate font-heading text-lg font-medium tracking-tight">{t("brand")}</span>
-              <span className="mt-0.5 block truncate text-xs text-muted-foreground">{t("workspace")}</span>
-            </span>
+            <BrandLogo className="h-12 w-24" />
+            <span className="block truncate text-xs text-muted-foreground">{t("workspace")}</span>
           </Link>
         </SidebarHeader>
         <SidebarContent className="gap-1 py-3">

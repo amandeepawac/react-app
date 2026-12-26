@@ -19,7 +19,17 @@ behavior is in [API](../API.md); web status is in the
   limited to country/state/city. Enforce scope in queries and mutations, not
   only in the interface. City grants never authorize global-only operations.
 - **ACC-05 — Profiles:** Seller profiles have unique public usernames. Collect
-  only information needed to display and operate a profile.
+  only information needed to display and operate a profile. Public users can
+  browse active `DEALER` profiles at `/dealers`; public profiles expose
+  business and location details only, with no contact information or
+  verification evidence. They show **Identity Verified** only when the account
+  is active, has a currently verified phone and a current, unexpired verified
+  identity document. This does not imply dealer-business verification or listing
+  authority.
+  Owners and dealers can upload, replace or remove a profile avatar from
+  their account page. The avatar appears on the public seller profile.
+  Administrator profiles remain private and are excluded from public profile
+  lookup and the dealer directory.
 - **ACC-06 — Sessions:** Use secure HTTP-only cookies, short-lived access
   credentials, refresh rotation and revocation. Admin access requires password
   plus a single-use emailed six-digit code. Regular sessions have 30-day idle
@@ -48,7 +58,7 @@ Identity, dealer-business, seller declarations and professional credential
 checks remain separate dimensions; account capabilities do not imply all
 checks. Dealer-business approval does not authorize every listing. For each
 listing, the owner or dealer must declare ownership or permission from the
-owner to advertise. PunjabAcres does not independently verify that declaration
+owner to advertise. Grihzo does not independently verify that declaration
 or take responsibility for a sale; customers should check property details and
 documents directly with the seller.
 

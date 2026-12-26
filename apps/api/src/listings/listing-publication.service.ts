@@ -1,24 +1,27 @@
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
+
 import type {
   AdminListingDecisionResponse,
-  AdminListingReviewResponse,
   AdminListingQueueQuery,
   AdminListingQueueResponse,
-  SellerListingListQuery,
-  SellerListingListResponse,
+  AdminListingReviewResponse,
+  ListingAuthorityAttestation,
   ListingLifecycleResponse,
   PublicListingListResponse,
   PublicListingQuery,
   PublicListingResponse,
   PublicListingSummary,
+  PublicSellerListingListResponse,
+  PublicSellerListingQuery,
+  SellerListingListQuery,
+  SellerListingListResponse,
   SubmitListingResponse,
-  ListingAuthorityAttestation,
 } from "@repo/contracts";
 import { listingAuthorityAttestationNoticeVersion } from "@repo/contracts";
 import { requireAdminPrincipal } from "@/admin/admin-authorization.js";
-import { PrismaListingPublicationRepository } from "@/listings/repositories/prisma-listing-publication.repository.js";
 import type { AuthPrincipal } from "@/auth/auth.types.js";
+import { PrismaListingPublicationRepository } from "@/listings/repositories/prisma-listing-publication.repository.js";
 
 export function resolveListingLifetimeDays(raw: string | undefined): number {
   if (raw !== undefined && !/^\d+$/.test(raw)) {
@@ -105,6 +108,20 @@ export class ListingPublicationService {
     };
   }
 
+  async listPublicForSeller(
+    username: string,
+    query: PublicSellerListingQuery,
+  ): Promise<PublicSellerListingListResponse> {
+    const { rows, totalCount } = await this.repository.listPublicForSeller(username.toLowerCase(), query);
+    return {
+      items: rows.slice(0, query.pageSize).map(toPublicListingSummary),
+      page: query.page,
+      pageSize: query.pageSize,
+      hasMore: rows.length > query.pageSize,
+      totalCount,
+    };
+  }
+
   async listQueue(principal: AuthPrincipal, query: AdminListingQueueQuery): Promise<AdminListingQueueResponse> {
     const rows = await this.repository.listQueue(requireAdminPrincipal(principal), query);
     return {
@@ -119,7 +136,7 @@ export class ListingPublicationService {
         stateCode: row.stateCode,
         cityName: row.cityName,
         locality: row.locality,
-        submittedAt: row.submittedAt.toISOString(),
+        submittedAt: row.submittedAt?.toISOString() ?? null,
       })),
       page: query.page,
       pageSize: query.pageSize,
@@ -138,7 +155,7 @@ export class ListingPublicationService {
       ...row,
       price: row.price?.toString() ?? null,
       authorityAttestedAt: row.authorityAttestedAt?.toISOString() ?? null,
-      submittedAt: row.submittedAt.toISOString(),
+      submittedAt: row.submittedAt?.toISOString() ?? null,
     };
   }
 

@@ -1,14 +1,16 @@
 import { Injectable } from "@nestjs/common";
+
 import type { AdminUserQuery, AdminUserStatusPatch, AdminUserStatusResponse } from "@repo/contracts";
 import { Prisma } from "@repo/db";
-import { ApplicationError } from "@/common/errors/application-error.js";
 import { adminPermissionPredicate, type AdminPrincipal } from "@/admin/admin-authorization.js";
+import { ApplicationError } from "@/common/errors/application-error.js";
 import { PrismaService } from "@/infrastructure/database/prisma.service.js";
 
 export interface AdminUserRow {
   id: string;
   email: string | null;
   status: "PENDING" | "ACTIVE" | "SUSPENDED";
+  canChangeStatus: boolean;
   username: string | null;
   createdAt: Date;
 }
@@ -20,7 +22,8 @@ export class PrismaAdminUsersRepository {
   async list(principal: AdminPrincipal, { page, pageSize }: AdminUserQuery): Promise<AdminUserRow[]> {
     return this.prisma.client.$transaction(async (transaction) => {
       const rows = await transaction.$queryRaw<AdminUserRow[]>(Prisma.sql`
-        SELECT target."id", target."email", target."status", profile."username",
+          SELECT target."id", target."email", target."status", profile."username",
+          (target."email_verified_at" IS NOT NULL AND target."status" IN ('ACTIVE', 'SUSPENDED')) AS "canChangeStatus",
           target."created_at" AS "createdAt"
         FROM "users" AS target
         LEFT JOIN "user_profiles" AS profile ON profile."user_id" = target."id"

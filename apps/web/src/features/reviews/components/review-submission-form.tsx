@@ -1,12 +1,13 @@
 "use client";
 
-import { ApiClientError } from "@repo/api-client";
-import { createReviewSchema, type CreateReviewInput } from "@repo/contracts";
 import { useMutation } from "@tanstack/react-query";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
-import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
+
+import { ApiClientError } from "@repo/api-client";
+import { type CreateReviewInput, createReviewSchema } from "@repo/contracts";
 import { FormField } from "@/components/form/form-field";
 import { FormTextarea } from "@/components/form/form-textarea";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -15,6 +16,7 @@ import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/
 import { FieldGroup } from "@/components/ui/field";
 import { Rating } from "@/components/ui/rating";
 import { useAuthSessionQuery } from "@/features/auth/lib/use-auth-session-query";
+
 import { reviewsApi } from "../lib/reviews-api";
 
 type ReviewFormValues = {
@@ -47,6 +49,9 @@ export function ReviewSubmissionForm(props: ReviewSubmissionFormProps) {
     mutationFn: (input: CreateReviewInput) => reviewsApi.create(input),
   });
   const signedOut = sessionQuery.error instanceof ApiClientError && sessionQuery.error.status === 401;
+  const isOwnProfile =
+    props.contextType === "USER" &&
+    sessionQuery.data?.user.profile?.username.toLowerCase() === props.targetUsername.toLowerCase();
 
   function submit(values: ReviewFormValues) {
     mutation.reset();
@@ -141,7 +146,11 @@ export function ReviewSubmissionForm(props: ReviewSubmissionFormProps) {
             </div>
           )}
           {sessionQuery.data &&
-            (mutation.isSuccess ? (
+            (isOwnProfile ? (
+              <p role="status" className="text-sm leading-6 text-muted-foreground">
+                {t("selfReview")}
+              </p>
+            ) : mutation.isSuccess ? (
               <Alert>
                 <CheckCircle2 aria-hidden="true" />
                 <AlertTitle>{t("successTitle")}</AlertTitle>

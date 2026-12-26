@@ -7,22 +7,26 @@ import {
   listingDuplicateReportCreateSchema,
   listingDuplicateReportResponseSchema,
   listingImageListResponseSchema,
+  type LocalityListResponse,
   localityListResponseSchema,
+  type LocalityQuery,
   localityQuerySchema,
   profileResponseSchema,
   profileUsernameSchema,
+  type PropertyTypeListResponse,
   propertyTypeListResponseSchema,
   propertyTypeQuerySchema,
   publicListingListResponseSchema,
+  type PublicListingQuery,
   publicListingQuerySchema,
   publicListingResponseSchema,
   publicListingSlugSchema,
-  type LocalityListResponse,
-  type LocalityQuery,
-  type PropertyTypeListResponse,
-  type PublicListingQuery,
+  publicSellerListingListResponseSchema,
+  type PublicSellerListingQuery,
+  publicSellerListingQuerySchema,
 } from "@repo/contracts";
 import { apiClient } from "@/lib/server-api-client";
+
 import { toQueryString } from "./to-query-string";
 
 export async function searchPublicListings(query: PublicListingQuery) {
@@ -55,6 +59,16 @@ export async function getPublicSellerProfile(username: string) {
     credentials: "omit",
     cache: "no-store",
   });
+}
+
+export async function getPublicSellerListings(username: string, query: PublicSellerListingQuery) {
+  const parsedUsername = profileUsernameSchema.parse(username);
+  const parsedQuery = publicSellerListingQuerySchema.parse(query);
+  return apiClient.request(
+    `profiles/${encodeURIComponent(parsedUsername)}/listings?${toQueryString(parsedQuery)}`,
+    publicSellerListingListResponseSchema,
+    { credentials: "omit", cache: "no-store" },
+  );
 }
 
 export async function createListingEnquiry(slug: string, input: unknown) {

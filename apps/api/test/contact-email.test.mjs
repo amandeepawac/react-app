@@ -1,8 +1,10 @@
 import "reflect-metadata";
+
 import { jest } from "@jest/globals";
+
 import { contactMessageSchema } from "@repo/contracts";
-import { ADMIN_LOGIN_CODE_TTL_MS } from "@/auth/auth.constants.js";
 import { adminLoginEmail } from "@/auth/admin-login-email.js";
+import { ADMIN_LOGIN_CODE_TTL_MS } from "@/auth/auth.constants.js";
 import { contactEmail } from "@/contact/contact-email.js";
 
 const send = jest.fn();
@@ -53,11 +55,13 @@ test("contact delivery uses the configured recipient and reply-to and reports pr
   const service = new EmailService({ get: (name) => settings[name] });
   const input = { name: "Visitor", email: "visitor@example.test", message: "Hello" };
   await service.sendContactMessage("admin@example.test", input);
-  expect(send).toHaveBeenCalledWith(expect.objectContaining({
-    to: "admin@example.test",
-    replyTo: input.email,
-    subject: "New PunjabAcres contact message",
-  }));
+  expect(send).toHaveBeenCalledWith(
+    expect.objectContaining({
+      to: "admin@example.test",
+      replyTo: input.email,
+      subject: "New Grihzo contact message",
+    }),
+  );
   await expect(service.sendContactMessage("admin@example.test", input)).rejects.toThrow("Email could not be sent");
 });
 

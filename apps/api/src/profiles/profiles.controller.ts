@@ -1,4 +1,4 @@
-import { Controller, Delete, Get, Param, Patch, Post, Put, UseGuards } from "@nestjs/common";
+import { Controller, Delete, Get, Header, Param, Patch, Post, Put, UseGuards } from "@nestjs/common";
 import {
   ApiConflictResponse,
   ApiNotFoundResponse,
@@ -7,27 +7,43 @@ import {
   ApiTags,
   ApiUnauthorizedResponse,
 } from "@nestjs/swagger";
+
 import {
   activateCapabilitySchema,
   capabilitiesResponseSchema,
-  createProfileSchema,
-  profileResponseSchema,
-  removeCapabilitySchema,
-  updateProfileSchema,
   type CapabilityInput,
   type CreateProfileInput,
+  createProfileSchema,
+  profileResponseSchema,
+  type PublicDealerDirectoryQuery,
+  publicDealerDirectoryQuerySchema,
+  publicDealerDirectoryResponseSchema,
+  publicSellerListingListResponseSchema,
+  type PublicSellerListingQuery,
+  publicSellerListingQuerySchema,
+  removeCapabilitySchema,
   type UpdateProfileInput,
+  updateProfileSchema,
 } from "@repo/contracts";
-import { ApiAccessAuth, ApiValidatedBody, ApiZodResponse } from "@/common/swagger/schema-decorators.js";
 import { AccessTokenGuard } from "@/auth/access-token.guard.js";
-import { CurrentUser } from "@/auth/current-user.decorator.js";
 import type { AuthPrincipal } from "@/auth/auth.types.js";
+import { CurrentUser } from "@/auth/current-user.decorator.js";
+import {
+  ApiAccessAuth,
+  ApiValidatedBody,
+  ApiValidatedQuery,
+  ApiZodResponse,
+} from "@/common/swagger/schema-decorators.js";
+import { ListingPublicationService } from "@/listings/listing-publication.service.js";
 import { ProfilesService } from "@/profiles/profiles.service.js";
 
 @Controller("profiles")
 @ApiTags("Profiles")
 export class ProfilesController {
-  constructor(private readonly profilesService: ProfilesService) {}
+  constructor(
+    private readonly profilesService: ProfilesService,
+    private readonly listings: ListingPublicationService,
+  ) {}
 
   @Get("me")
   @UseGuards(AccessTokenGuard)
@@ -46,6 +62,26 @@ export class ProfilesController {
   @ApiNotFoundResponse({ description: "Profile not found." })
   getByUsername(@Param("username") username: string) {
     return this.profilesService.getByUsername(username);
+  }
+
+  @Get(":username/listings")
+  @Header("Cache-Control", "no-store")
+  @ApiOperation({ summary: "List currently public properties for a seller profile" })
+  @ApiParam({ name: "username", description: "Profile username." })
+  @ApiZodResponse(publicSellerListingListResponseSchema)
+  listPublicListings(
+    @Param("username") username: string,
+    @ApiValidatedQuery(publicSellerListingQuerySchema) query: PublicSellerListingQuery,
+  ) {
+    return this.listings.listPublicForSeller(username, query);
+  }
+
+  @Get()
+  @Header("Cache-Control", "no-store")
+  @ApiOperation({ summary: "Browse active public dealer profiles" })
+  @ApiZodResponse(publicDealerDirectoryResponseSchema)
+  listPublicDealers(@ApiValidatedQuery(publicDealerDirectoryQuerySchema) query: PublicDealerDirectoryQuery) {
+    return this.profilesService.listPublicDealers(query);
   }
 
   @Put("me")

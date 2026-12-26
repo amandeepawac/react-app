@@ -1,4 +1,12 @@
 {
+  "DemoPromotions": {
+    "label": "Demo ads",
+    "property": "Sample Homes · Explore property listings",
+    "services": "Sample Services · Discover local professionals",
+    "goods": "Sample Goods · Browse local offers",
+    "pause": "Pause demo promotions",
+    "resume": "Resume demo promotions"
+  },
   "AdminEnquiries": {
     "title": "Property enquiries",
     "description": "See which customers contacted which sellers. Only enquiries with permission for admin access appear here.",
@@ -21,7 +29,13 @@
     "next": "Next",
     "page": "Page {page}",
     "capabilities": { "OWNER": "Owner", "DEALER": "Dealer" },
-    "statuses": { "NEW": "New", "CONTACTED": "Contacted", "VIEWING_ARRANGED": "Viewing arranged", "CLOSED": "Closed", "SPAM": "Spam" }
+    "statuses": {
+      "NEW": "New",
+      "CONTACTED": "Contacted",
+      "VIEWING_ARRANGED": "Viewing arranged",
+      "CLOSED": "Closed",
+      "SPAM": "Spam"
+    }
   },
   "AdminVerifications": {
     "title": "Identity reviews",
@@ -54,11 +68,15 @@
     "next": "Next",
     "page": "Page {page}",
     "capabilities": { "OWNER": "Owner", "DEALER": "Dealer", "SERVICE_PROVIDER": "Service provider" },
-    "types": { "IDENTITY": "Identity", "DEALER_BUSINESS": "Dealer business", "RERA_AGENT_REGISTRATION": "RERA agent registration" },
+    "types": {
+      "IDENTITY": "Identity",
+      "DEALER_BUSINESS": "Dealer business",
+      "RERA_AGENT_REGISTRATION": "RERA agent registration"
+    },
     "statuses": { "PENDING": "Pending", "UNDER_REVIEW": "Under review" }
   },
   "PublicPages": {
-    "eyebrow": "PunjabAcres · Starting in Pathankot",
+    "eyebrow": "Grihzo · Starting in Pathankot",
     "heroTitle": "Find your place.",
     "heroHighlight": "Make it your own.",
     "heroDescription": "A new home, something for your space, or a helping hand. Explore properties, goods and services, starting in Pathankot.",
@@ -76,7 +94,7 @@
     "goodsDescription": "The newest public goods offers in Pathankot, with asking prices or rental rates supplied by sellers. Not paid placements or endorsements.",
     "serviceAction": "Explore service",
     "imageryNotice": "Images labeled “Illustration only” are placeholders, not actual property or item photos.",
-    "aboutLink": "Get to know PunjabAcres",
+    "aboutLink": "Get to know Grihzo",
     "searchTitle": "What are you looking for?",
     "location": "Pathankot, Punjab",
     "searchHelp": "Start with a few essentials. Add budget, area and more location filters on the results page.",
@@ -133,7 +151,8 @@
     "home": "Home",
     "properties": "Browse Properties",
     "goods": "Browse Goods",
-    "services": "Browse Services"
+    "services": "Browse Services",
+    "dealers": "Browse Dealers"
   },
   "MarketplaceImages": {
     "label": "Illustration only",
@@ -146,7 +165,7 @@
     "description": "A simpler starting point for finding property and services in Punjab.",
     "sampleLabel": "Draft company content",
     "sampleNotice": "This is illustrative company copy for design review, not a confirmed company history or statement of achievements. Final details need owner approval.",
-    "storyTitle": "About PunjabAcres",
+    "storyTitle": "About Grihzo",
     "storyFirst": "Our draft vision is to bring property discovery and local services into one considered experience, starting with Pathankot.",
     "storySecond": "We want the experience to focus on useful information and clear next steps, while helping people make their own decisions about a property or provider.",
     "vision": {
@@ -263,6 +282,11 @@
     "title": "Goods marketplace",
     "browse": "Browse goods",
     "description": "Browse published vehicles and household goods for sale or rent.",
+    "filtersTrigger": "Filters",
+    "filtersTitle": "Filter goods",
+    "filtersDescription": "Refine goods by keyword, category, offer, location, price and item details.",
+    "closeFilters": "Close filters",
+    "activeFiltersCount": "{count, plural, one {# active filter} other {# active filters}}",
     "category": "Category",
     "offerType": "Offer",
     "rentalPeriod": "Rental period (exact match)",
@@ -501,6 +525,11 @@
     "invalidFilters": "Choose a valid service category and locality.",
     "title": "Find a service",
     "description": "Browse available services from providers.",
+    "filtersTrigger": "Filters",
+    "filtersTitle": "Filter services",
+    "filtersDescription": "Narrow services by category and locality.",
+    "closeFilters": "Close filters",
+    "activeFiltersCount": "{count, plural, one {# active filter} other {# active filters}}",
     "browse": "Browse services",
     "empty": "No services are available on this page.",
     "about": "About this service",
@@ -683,7 +712,7 @@
     "description": "Property search and discovery starts here."
   },
   "Home": {
-    "title": "PunjabAcres",
+    "title": "Grihzo",
     "description": "Your property search starts here.",
     "browse": "Browse properties"
   },
@@ -692,6 +721,10 @@
     "title": "Find a property",
     "description": "Search available properties by location, budget, and property type.",
     "filtersTitle": "Refine your search",
+    "filtersTrigger": "Filters",
+    "filtersDescription": "Choose location, purpose, budget, area and other details, then search.",
+    "closeFilters": "Close filters",
+    "activeFiltersCount": "{count, plural, one {# active filter} other {# active filters}}",
     "noFilterOptions": "No options found.",
     "savedListingsLink": "Saved listings",
     "savedSearchesLink": "Saved searches",
@@ -811,7 +844,7 @@
     "sellerUnavailable": "No public seller profile is available.",
     "contactPrivacy": "Seller contact details are not public. Contact sharing requires a separate consented enquiry.",
     "myViewingRequests": "My viewing requests",
-    "trustNotice": "PunjabAcres connects customers with sellers but does not verify ownership or authority to advertise. Check property details and documents directly with the seller.",
+    "trustNotice": "Grihzo connects customers with sellers but does not verify ownership or authority to advertise. Check property details and documents directly with the seller.",
     "photos": "Property photos",
     "refreshPhotos": "Reload photos",
     "loadingPhotos": "Loading property photos",
@@ -943,7 +976,7 @@
   },
   "ProfileReview": {
     "title": "Review this profile",
-    "description": "Only customers with a recorded property enquiry or a consented service enquiry involving this person can submit a review. You cannot review your own profile. Ratings and optional written reviews are checked before they are shown publicly.",
+    "description": "Customers can review this person after making a recorded property enquiry or a consented service enquiry while signed in. Reviews are checked before being shown publicly.",
     "checkingSession": "Checking your sign-in...",
     "sessionFailedTitle": "Sign-in status unavailable",
     "retry": "Retry",
@@ -962,7 +995,8 @@
     "requestFailedTitle": "Review could not be submitted",
     "requestFailed": "The service is temporarily unavailable. Please try again.",
     "sessionExpired": "Your session has expired. Sign in again before submitting your review.",
-    "enquiryRequired": "A qualifying recorded enquiry involving this person is required. You cannot review your own profile.",
+    "enquiryRequired": "No qualifying enquiry was found for your account. Enquiries made as a guest do not count. To review this dealer, you need a property or service enquiry made while signed in.",
+    "selfReview": "You cannot review your own profile.",
     "targetUnavailable": "This profile is no longer available for review.",
     "alreadySubmitted": "You have already submitted a review for this profile.",
     "rateLimited": "Too many review requests were submitted. Please try again later.",
@@ -1009,13 +1043,27 @@
     }
   },
   "SellerProfile": {
+    "readMore": "Read more",
+    "showLess": "Show less",
     "eyebrow": "Public profile",
+    "profileAvatar": "Profile initials for {name}",
+    "verifiedProfileAvatar": "Profile initials for {name}, Identity Verified",
     "pageTitle": "{name} - Public profile",
     "about": "About",
+    "profileDetails": "Profile details",
     "noBio": "No biography has been provided.",
     "business": "Business information",
     "businessName": "Business name",
     "businessType": "Business type",
+    "listingsHeading": "Properties listed by {name}",
+    "browseSellerListings": "Browse {count, plural, one {# property} other {# properties}}",
+    "loading": "Loading seller profile and properties",
+    "listingsCount": "{count, plural, =0 {No public listings} one {# public listing} other {# public listings}}",
+    "listingsEmpty": "No properties listed yet. This seller hasn't published any properties yet. Please check back later.",
+    "listingsEmptyPage": "There are no properties on this page. Try the previous page.",
+    "listingsPagination": "Property listing pages",
+    "previousListingsPage": "Previous properties",
+    "nextListingsPage": "More properties",
     "capabilityNotice": "Account roles are not identity, business or property-ownership verification.",
     "capabilities": {
       "OWNER": "Owner",
@@ -1153,9 +1201,27 @@
     }
   },
   "Account": {
+    "avatar": {
+      "title": "Seller avatar",
+      "description": "Add a photo to your public seller profile.",
+      "upload": "Upload avatar",
+      "replace": "Replace avatar",
+      "remove": "Remove avatar",
+      "uploading": "Uploading…",
+      "limit": "JPEG, PNG or WebP, up to 1 MB.",
+      "invalidFile": "Choose a JPEG, PNG or WebP image no larger than 1 MB.",
+      "uploadFailed": "Could not upload your avatar. Please try again.",
+      "removeFailed": "Could not remove your avatar. Please try again.",
+      "loadFailed": "Could not load your avatar.",
+      "retry": "Retry",
+      "confirmRemove": "Remove your avatar? The stored image will be deleted.",
+      "removed": "Your avatar was removed.",
+      "uploaded": "Your avatar was saved.",
+      "imageFailed": "The avatar preview could not be loaded."
+    },
     "eyebrow": "Your account",
     "title": "Account and preferences",
-    "description": "Manage your public profile and choose how you want to use PunjabAcres.",
+    "description": "Manage your public profile and choose how you want to use Grihzo.",
     "loading": "Loading your account...",
     "signInTitle": "Sign in to manage your account",
     "signInDescription": "Your profile and account capabilities are available after you sign in.",
@@ -1393,7 +1459,7 @@
     "deleting": "Deleting...",
     "confirmDelete": "Delete “{title}”? This draft will no longer be available.",
     "confirmSubmission": "Submit “{title}” for moderator review?",
-    "authorityDeclaration": "I confirm I own this property or have the owner's permission to advertise it. I understand PunjabAcres does not verify ownership or advertising authority. Buyers should check property details and documents directly with the seller.",
+    "authorityDeclaration": "I confirm I own this property or have the owner's permission to advertise it. I understand Grihzo does not verify ownership or advertising authority. Buyers should check property details and documents directly with the seller.",
     "confirmLifecycle": "Are you sure you want to {action} for “{title}”?",
     "confirmActionTitle": "Confirm listing action",
     "confirmAction": "Confirm",
@@ -1524,7 +1590,7 @@
     "photoFailed": "This photo could not be displayed."
   },
   "Auth": {
-    "brand": "PunjabAcres",
+    "brand": "Grihzo",
     "eyebrow": "Property, made personal",
     "panelTitle": "Find a place for what comes next.",
     "panelDescription": "Bring your property search, saved homes, and important conversations together in one account.",
@@ -1598,7 +1664,7 @@
       "logout": "Sign out"
     },
     "footer": {
-      "newHere": "New to PunjabAcres?",
+      "newHere": "New to Grihzo?",
       "haveAccount": "Already have an account?"
     },
     "accountMenu": "Account menu"
@@ -1665,6 +1731,7 @@
     "createdAt": "Submitted {date}",
     "decision": "Decision",
     "decisionReason": "Decision reason (required, up to 500 characters)",
+    "decisionRequired": "Select a decision before submitting.",
     "reasonRequired": "Enter a reason of 1–500 characters.",
     "submitDecision": "Submit decision",
     "saving": "Submitting…",
@@ -1685,7 +1752,7 @@
     "pageLimit": "The maximum page has been reached."
   },
   "AdminAuth": {
-    "brand": "PunjabAcres Admin",
+    "brand": "Grihzo Admin",
     "workspace": "Administration",
     "overviewGroup": "Home",
     "supportGroup": "User support",
@@ -1794,6 +1861,8 @@
     "reactivateUser": "Reactivate",
     "suspendDescription": "Suspend {user}? Their sessions will be revoked and their listings will no longer be publicly eligible.",
     "reactivateDescription": "Reactivate {user}? The user can sign in again; other eligibility requirements still apply.",
+    "userStatusSaved": "The account status was saved.",
+    "statusChangeUnavailable": "Status change unavailable for this account.",
     "userStatusUpdateFailed": "The account status could not be changed. The account may no longer be eligible; refresh the list and try again.",
     "usersDescription": "Paginated list of non-deleted, non-admin accounts.",
     "userStatusMigrationNotice": "This workspace displays account status but does not change it. Adding suspension or reactivation controls requires the session-version migration and updated authentication code deployed to every API instance.",
@@ -1827,6 +1896,7 @@
     "updateFailed": "The privacy-request status could not be updated. Please retry.",
     "updating": "Updating...",
     "updateRequest": "Save status",
+    "requestSaved": "The privacy request status was saved.",
     "permissionRequired": "Your administrator session or global User Support grant is unavailable.",
     "retry": "Retry",
     "previousPage": "Previous",
@@ -1965,6 +2035,7 @@
       "PG": "Paying guest"
     },
     "submittedAt": "Submitted {date}",
+    "submissionDateUnavailable": "Submission date unavailable",
     "openReview": "Review listing",
     "loadingQueue": "Loading listing review queue",
     "queueLoadFailed": "The listing queue could not be loaded. Please retry.",
@@ -2052,6 +2123,9 @@
       "EXPIRED": "Expired"
     },
     "approvalNote": "Approval also checks seller eligibility, identity, photos, listing details, and moderation. The seller's declaration is not independent verification of ownership or authority to advertise.",
+    "approvalUnavailable": "Approval requires verified identity, a declaration or approved legacy record, and every photo to load. Reload photos if needed.",
+    "confirmApprovalTitle": "Publish this listing?",
+    "confirmApprovalDescription": "Confirm that you have reviewed the listing and its photos. The API will recheck publication requirements.",
     "startReview": "Start review",
     "startingReview": "Starting review...",
     "approve": "Approve and publish",
@@ -2089,6 +2163,7 @@
     "loadingLocalities": "Loading localities...",
     "localitiesPagination": "Locality pages",
     "localityScopeNotice": "Locality results are scoped by the API to your active Configuration grants. City and country/state identifiers are canonicalized by the API.",
+    "authorizedCity": "Authorized city",
     "createLocality": "Add locality",
     "editLocality": "Edit locality",
     "localityIdentityNotice": "Country, state, city and slug cannot be changed after creation. Enter one alias per line.",
@@ -2249,7 +2324,7 @@
     }
   },
   "ProtectedNav": {
-    "brand": "PunjabAcres",
+    "brand": "Grihzo",
     "sellerWorkspace": "Seller workspace",
     "groupOverview": "Home",
     "groupAccount": "Account",
@@ -2383,7 +2458,7 @@
   },
   "Contact": {
     "title": "Contact us",
-    "description": "Use the form below to get in touch with the PunjabAcres team.",
+    "description": "Use the form below to get in touch with the Grihzo team.",
     "formTitle": "Contact form",
     "helpTitle": "A good place to start",
     "helpDescription": "Ask about the platform, report a technical issue or share a suggestion. Our FAQ explains search, enquiries and account workflows.",
@@ -2414,7 +2489,7 @@
   },
   "Team": {
     "title": "Our team",
-    "description": "Meet the people behind PunjabAcres.",
+    "description": "Meet the people behind Grihzo.",
     "sampleLabel": "Example profiles",
     "sampleNotice": "These three profiles are fictional layout examples, not actual team members. Names, roles and biographies will be replaced with approved details.",
     "contactTitle": "Have a question for the team?",
@@ -2439,9 +2514,12 @@
   },
   "Footer": {
     "label": "Footer",
-    "copyright": "© {year} PunjabAcres",
+    "copyright": "© {year} <brand>Grihzo</brand>. All rights reserved.",
+    "dummySupportEmail": "support@example.com",
+    "dummyContactNumber": "+91 00000 00000",
+    "agentsDealers": "Browse Dealers",
     "discover": "Discover",
-    "company": "About PunjabAcres",
+    "company": "About Grihzo",
     "legal": "Information",
     "browse": "Browse properties",
     "about": "About us",
@@ -2449,20 +2527,25 @@
     "contact": "Contact us",
     "team": "Our team",
     "privacyPolicy": "Privacy Policy",
-    "termsAndConditions": "Terms and Conditions"
+    "termsAndConditions": "Terms and Conditions",
+    "grievanceRedressal": "Grievance Redressal"
   },
   "Legal": {
-    "placeholderLabel": "Policy placeholder",
+    "placeholderLabel": "Legal information placeholder",
     "backToMarketplace": "Back to marketplace",
-    "pendingTitle": "Policy content is pending",
-    "pendingDescription": "This page is a placeholder and does not describe the platform’s final privacy practices or terms. The approved document will be published after legal and privacy review.",
+    "pendingTitle": "Legal content is pending",
+    "pendingDescription": "This page is a placeholder and does not describe the platform’s final policies or complaint-handling process. Approved content will be published after legal and privacy review.",
     "privacyPolicy": {
       "title": "Privacy Policy",
-      "description": "Information about how PunjabAcres handles personal information will be published here after review."
+      "description": "Information about how Grihzo handles personal information will be published here after review."
     },
     "termsAndConditions": {
       "title": "Terms and Conditions",
-      "description": "The terms for using PunjabAcres will be published here after review."
+      "description": "The terms for using Grihzo will be published here after review."
+    },
+    "grievanceRedressal": {
+      "title": "Grievance Redressal",
+      "description": "Grihzo’s complaint process and grievance contact details will be published here after legal review."
     }
   },
   "NavUser": {
@@ -2489,7 +2572,7 @@
     "signIn": "Sign in",
     "retry": "Retry",
     "preferencesTitle": "Preferences",
-    "preferencesDescription": "Choose how PunjabAcres looks and which language it uses.",
+    "preferencesDescription": "Choose how Grihzo looks and which language it uses.",
     "languageTitle": "Language",
     "languageDescription": "Change the language used across the site.",
     "appearanceTitle": "Appearance",
@@ -2632,5 +2715,26 @@
     "rejecting": "Rejecting...",
     "cancelAction": "Cancel",
     "actionFailed": "Could not update phone verification request."
+  },
+  "DealerDirectory": {
+    "eyebrow": "Public profiles",
+    "title": "Find a local property professional",
+    "description": "Meet property dealers working in your area. Explore their public profiles, business details and background to decide who to contact.",
+    "directoryLabel": "Explore the directory",
+    "directoryHeading": "Property dealers",
+    "alphabeticalOrder": "Profiles listed by name",
+    "profileType": "Property dealer",
+    "identityVerified": "Identity Verified",
+    "viewProfile": "View profile",
+    "viewProfileFor": "View {name}'s public profile",
+    "empty": "No public dealer profiles are available yet.",
+    "paginationLabel": "Dealer directory pages",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "loading": "Loading dealer profiles",
+    "errorTitle": "Dealer profiles are unavailable",
+    "errorDescription": "We could not load the directory right now. Try again in a moment.",
+    "retry": "Retry",
+    "retrying": "Retrying…"
   }
 }

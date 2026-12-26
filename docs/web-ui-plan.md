@@ -35,42 +35,45 @@ keyboard, localization or legal-content acceptance.
 
 ## Route and feature status
 
-| ID     | Feature                                                        | Priority | Status      | Key paths / remaining work                                                                                                                                                                                                                   |
-| ------ | -------------------------------------------------------------- | -------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| WEB-01 | Registration, email verification, sign-in/out, password reset  | P0       | Complete    | `/register`, `/login`, verification/reset flows, cookie-backed session and logout                                                                                                                                                            |
-| WEB-02 | Landing and public property discovery                          | P0       | In progress | `/`, `/listings`, `/goods`, `/services`; cleared filters accept replacement text with exact-match priority; unavailable-locality guidance opens from a label info icon; API-down and recovery verified                                       |
-| WEB-03 | Listing detail, gallery and public seller profile              | P0       | In progress | `/listings/:slug`, `/sellers/:username`; implementation confirmed; responsive review passed; gallery failure and live R2 acceptance remain outstanding                                                                                       |
-| WEB-04 | Account profile, capabilities and settings                     | P0       | In progress | `/account`, `/account/settings`, `/account/mobile-verification`; phone flow centralized; profile/capability mutations and broader validation outstanding                                                                                     |
-| WEB-05 | Saved listings and saved searches/alerts                       | MVP      | In progress | `/saved-listings`, `/saved-searches`; saved searches now use a compact create prompt and responsive card grid; complete authenticated/runtime validation and digest delivery                                                                 |
-| WEB-06 | Consented listing enquiry and contact reveal                   | P0       | In progress | Listing detail dialog; complete successful reveal, rate-limit and authenticated customer validation                                                                                                                                          |
-| WEB-07 | Seller onboarding, manual phone verification and status        | P0       | In progress | `/seller/onboarding`, `/account/mobile-verification`; seller setup now shares property workflow navigation and clearer verification panels; phone submission is centralized; browser validation outstanding                                |
-| WEB-08 | Seller listing drafts, property details, photos and authority  | P0       | In progress | `/seller/listings/drafts`, new/edit; editor uses a focused form canvas with a separate photo workspace and required owner/permission declaration on submission; responsive review remains                                                     |
-| WEB-09 | Listing submission, moderation feedback and lifecycle          | P0       | In progress | `/seller/listings/...` lifecycle cards and workflow navigation now share the protected editorial hierarchy; list API still lacks photo previews, references, search and sort; browser acceptance remains                                     |
-| WEB-10 | Seller enquiry inbox and response status                       | P0       | In progress | `/seller/enquiries`, `/seller/goods-enquiries` now use consistent lead cards with contact and response controls separated by rules rather than nested panels; validate mutations and responsive states                                      |
-| WEB-11 | Viewing request creation, tracking and seller decisions        | MVP      | In progress | `/viewing-requests`, `/seller/viewing-requests`; seller request cards align with the shared workflow canvas and status/time hierarchy; complete keyboard and mutation validation                                                            |
-| WEB-12 | Customer reviews and duplicate listing reports                 | MVP / P1 | In progress | Listing/service/seller review flows and duplicate-report form; complete runtime/browser validation                                                                                                                                           |
-| WEB-13 | Privacy request submission and personal tracking               | P0       | In progress | `/account/privacy-requests`; form and request history use a responsive split layout with clear request status and update details; status handling remains manual                                                                             |
-| WEB-14 | Admin sign-in, profile, password and grant-aware shell         | P0       | In progress | `/admin/login`, `/admin/profile`, `/admin/change-password`; responsive grant-aware shell and constrained profile/password canvases refined; complete mutation/session validation                                                         |
-| WEB-15 | Admin support dashboard, user status and privacy queue         | P0       | In progress | `/admin`, `/admin/support`, `/admin/privacy-requests`; dashboard metrics/charts and support review layouts refined; complete non-empty mutation and pagination validation                                                                  |
-| WEB-16 | Admin catalog configuration                                    | MVP      | In progress | `/admin/configuration/...`; consistent catalog tables and form canvases; complete create/edit/deactivate and scope validation                                                                                                             |
-| WEB-17 | Identity, dealer-business and listing-authority review         | P0       | In progress | `/admin/verifications` and seller/provider identity upload; responsive casework cards refined; production evidence/approval controls, legal/privacy gates and end-to-end validation outstanding                                               |
-| WEB-18 | Admin listing moderation and gallery                           | P0       | In progress | `/admin/listings`; queue table and focused review/gallery/decision canvas refined; complete non-empty review, photo and decision validation                                                                                                 |
-| WEB-19 | Admin duplicate candidate and seller-appeal review             | P0       | In progress | `/admin/duplicates/candidates`, `/admin/duplicates/appeals`; comparison layouts and reasoned human-decision flows refined; complete browser decision validation                                                                            |
-| WEB-20 | Admin reports and review moderation                            | MVP / P1 | In progress | `/admin/moderation/reports`, `/admin/moderation/reviews`; responsive queues and decision areas refined; report workflows follow-on and decision validation outstanding                                                                      |
-| WEB-21 | Public service discovery, details, enquiries and reviews       | MVP      | In progress | `/services`, `/services/:id`; complete runtime/browser validation                                                                                                                                                                            |
-| WEB-22 | Provider onboarding, service drafts, submission and lead inbox | MVP      | In progress | `/provider/onboarding` explains identity status and links to services; `/provider/services` allows drafts but disables review submission until identity is current; mutation and lead acceptance remain                                      |
-| WEB-23 | Payments, subscriptions, promotions and lead credits           | Post     | Deferred    | Requires approved commercial policy, provider and operational readiness                                                                                                                                                                      |
-| WEB-24 | Responsive header, language switcher and theme control         | P0       | Complete    | Localized Punjabi/English/Hindi switching, light/dark/system theme, mobile menus                                                                                                                                                             |
-| WEB-25 | Cross-route visual design refresh                              | P0       | In progress | Homepage, public property/goods/service, information and auth pages use editorial layouts; seller workflows and admin dashboard, support, moderation, duplicate-review and catalog pages now share refined protected canvases; route/theme/accessibility review remains outstanding |
-| WEB-26 | Protected workspace sidebar and post-login dashboard           | P0       | In progress | Dashboard moved to feature; role-gated seller navigation foregrounds property, leads and goods workflows; dashboard quick actions and seller data panels are restyled; exact totals need API support; responsive/browser validation remains |
-| WEB-27 | Shared footer and public legal placeholder pages               | P0       | In progress | `/privacy-policy`, `/terms-and-conditions`; approved content is a release gate                                                                                                                                                               |
-| WEB-28 | Account menu, settings and password change                     | P0       | In progress | Protected account menu and password page; complete responsive/password-change validation                                                                                                                                                     |
-| WEB-29 | Separate goods marketplace                                     | MVP      | In progress | `/goods`; seller drafts, review, lifecycle and enquiries share workflow navigation and consistent record layouts; goods draft forms use a constrained editorial canvas; lists lack photo previews and exact totals; browser validation remains |
-| WEB-30 | About, FAQ, contact and team pages                             | P1       | In progress | `/about`, `/faq`, `/contact`, `/team`; approved content/contact gate and browser validation outstanding                                                                                                                                      |
-| WEB-31 | Admin property-enquiry details                                 | P0       | In progress | `/admin/enquiries` presents consented customer-to-seller connections in a responsive casework list; migration, authorization/consent and responsive validation outstanding                                                                |
+| ID     | Feature                                                        | Priority | Status      | Key paths / remaining work                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------ | -------------------------------------------------------------- | -------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WEB-01 | Registration, email verification, sign-in/out, password reset  | P0       | Complete    | `/register`, `/login`, verification/reset flows, cookie-backed session and logout                                                                                                                                                                                                                                                                                                                                                                    |
+| WEB-02 | Landing and public property discovery                          | P0       | In progress | `/`, `/listings`, `/goods`, `/services`; cleared filters accept replacement text with exact-match priority; unavailable-locality guidance opens from a label info icon; API-down and recovery verified                                                                                                                                                                                                                                               |
+| WEB-03 | Listing detail, gallery and public seller profile              | P0       | In progress | `/listings/:slug`, `/dealers/:username`; profile inventory uses seller-scoped eligible API results and the homepage property card; profile hero uses the directory gradient and conditional verified avatar badge; responsive review, gallery failure and live R2 acceptance remain outstanding                                                                                                                                                      |
+| WEB-04 | Account profile, capabilities and settings                     | P0       | In progress | `/account`, `/account/settings`, `/account/mobile-verification`; phone flow centralized; seller avatar upload/removal added; profile/capability mutations and broader validation outstanding                                                                                                                                                                                                                                                         |
+| WEB-05 | Saved listings and saved searches/alerts                       | MVP      | In progress | `/saved-listings`, `/saved-searches`; saved searches now use a compact create prompt and responsive card grid; complete authenticated/runtime validation and digest delivery                                                                                                                                                                                                                                                                         |
+| WEB-06 | Consented listing enquiry and contact reveal                   | P0       | In progress | Listing detail dialog; complete successful reveal, rate-limit and authenticated customer validation                                                                                                                                                                                                                                                                                                                                                  |
+| WEB-07 | Seller onboarding, manual phone verification and status        | P0       | In progress | `/seller/onboarding`, `/account/mobile-verification`; seller setup now shares property workflow navigation and clearer verification panels; phone submission is centralized; browser validation outstanding                                                                                                                                                                                                                                          |
+| WEB-08 | Seller listing drafts, property details, photos and authority  | P0       | In progress | `/seller/listings/drafts`, new/edit; editor uses a focused form canvas with a separate photo workspace and required owner/permission declaration on submission; responsive review remains                                                                                                                                                                                                                                                            |
+| WEB-09 | Listing submission, moderation feedback and lifecycle          | P0       | In progress | `/seller/listings/...` lifecycle cards and workflow navigation now share the protected editorial hierarchy; list API still lacks photo previews, references, search and sort; browser acceptance remains                                                                                                                                                                                                                                             |
+| WEB-10 | Seller enquiry inbox and response status                       | P0       | In progress | `/seller/enquiries`, `/seller/goods-enquiries` now use consistent lead cards with contact and response controls separated by rules rather than nested panels; validate mutations and responsive states                                                                                                                                                                                                                                               |
+| WEB-11 | Viewing request creation, tracking and seller decisions        | MVP      | In progress | `/viewing-requests`, `/seller/viewing-requests`; seller request cards align with the shared workflow canvas and status/time hierarchy; complete keyboard and mutation validation                                                                                                                                                                                                                                                                     |
+| WEB-12 | Customer reviews and duplicate listing reports                 | MVP / P1 | In progress | Listing/service/seller review flows and duplicate-report form; complete runtime/browser validation                                                                                                                                                                                                                                                                                                                                                   |
+| WEB-13 | Privacy request submission and personal tracking               | P0       | In progress | `/account/privacy-requests`; form and request history use a responsive split layout with clear request status and update details; status handling remains manual                                                                                                                                                                                                                                                                                     |
+| WEB-14 | Admin sign-in, profile, password and grant-aware shell         | P0       | In progress | `/admin/login`, `/admin/profile`, `/admin/change-password`; grant-aware shell and session monitor implemented; full password-change and session browser validation remain                                                                                                                                                                                                                                                                            |
+| WEB-15 | Admin support dashboard, user status and privacy queue         | P0       | In progress | `/admin`, `/admin/support`, `/admin/privacy-requests`; synthetic account and privacy mutations verified; populated pagination and remaining responsive/keyboard checks outstanding                                                                                                                                                                                                                                                                   |
+| WEB-16 | Admin catalog configuration                                    | MVP      | In progress | `/admin/configuration/...`; synthetic catalog create/edit verified and package-backed city selection checked; city-only admin browser and deactivation validation remain                                                                                                                                                                                                                                                                             |
+| WEB-17 | Identity, dealer-business and listing-authority review         | P0       | In progress | `/admin/verifications` and seller/provider identity upload; responsive casework cards refined; production evidence/approval controls, legal/privacy gates and end-to-end validation outstanding                                                                                                                                                                                                                                                      |
+| WEB-18 | Admin listing moderation and gallery                           | P0       | In progress | `/admin/listings`; synthetic rejection and missing-photo safeguards verified; live stored-photo gallery and successful publication validation deferred                                                                                                                                                                                                                                                                                               |
+| WEB-19 | Admin duplicate candidate and seller-appeal review             | P0       | Complete    | `/admin/duplicates/candidates`, `/admin/duplicates/appeals`; synthetic duplicate and appeal decisions verified with reasons and confirmation                                                                                                                                                                                                                                                                                                         |
+| WEB-20 | Admin reports and review moderation                            | MVP / P1 | Complete    | `/admin/moderation/reports`, `/admin/moderation/reviews`; synthetic report and review decisions verified with reasons and confirmation                                                                                                                                                                                                                                                                                                               |
+| WEB-21 | Public service discovery, details, enquiries and reviews       | MVP      | In progress | `/services`, `/services/:id`; complete runtime/browser validation                                                                                                                                                                                                                                                                                                                                                                                    |
+| WEB-22 | Provider onboarding, service drafts, submission and lead inbox | MVP      | In progress | `/provider/onboarding` explains identity status and links to services; `/provider/services` allows drafts but disables review submission until identity is current; mutation and lead acceptance remain                                                                                                                                                                                                                                              |
+| WEB-23 | Payments, subscriptions, promotions and lead credits           | Post     | Deferred    | Requires approved commercial policy, provider and operational readiness                                                                                                                                                                                                                                                                                                                                                                              |
+| WEB-24 | Responsive header, language switcher and theme control         | P0       | Complete    | Localized Punjabi/English/Hindi switching, light/dark/system theme, mobile menus                                                                                                                                                                                                                                                                                                                                                                     |
+| WEB-25 | Cross-route visual design refresh                              | P0       | In progress | Theme-aware Grihzo logos are in public header/footer, auth and workspace chrome; favicon, Apple touch and Android icon variants are registered in root metadata; homepage, public property/goods/service, information and auth pages use editorial layouts; seller workflows and admin dashboard, support, moderation, duplicate-review and catalog pages now share refined protected canvases; route/theme/accessibility review remains outstanding |
+| WEB-26 | Protected workspace sidebar and post-login dashboard           | P0       | In progress | Dashboard moved to feature; role-gated seller navigation foregrounds property, leads and goods workflows; dashboard quick actions and seller data panels are restyled; exact totals need API support; responsive/browser validation remains                                                                                                                                                                                                          |
+| WEB-27 | Shared footer and public legal placeholder pages               | P0       | In progress | `/privacy-policy`, `/terms-and-conditions`, `/grievance-redressal`; shared localized placeholder structure and footer links; approved content is a release gate                                                                                                                                                                                                                                                                                      |
+| WEB-28 | Account menu, settings and password change                     | P0       | In progress | Protected account menu and password page; complete responsive/password-change validation                                                                                                                                                                                                                                                                                                                                                             |
+| WEB-29 | Separate goods marketplace                                     | MVP      | In progress | `/goods`; seller drafts, review, lifecycle and enquiries share workflow navigation and consistent record layouts; goods draft forms use a constrained editorial canvas; lists lack photo previews and exact totals; browser validation remains                                                                                                                                                                                                       |
+| WEB-30 | About, FAQ, contact and team pages                             | P1       | In progress | `/about`, `/faq`, `/contact`, `/team`; successful Resend delivery confirmed 2026-12-25; content/release approval and browser validation remain outstanding                                                                                                                                                                                                                                                                                           |
+| WEB-31 | Admin property-enquiry details                                 | P0       | In progress | `/admin/enquiries` presents consented customer-to-seller connections in a responsive casework list; migration, authorization/consent and responsive validation outstanding                                                                                                                                                                                                                                                                           |
+| WEB-32 | Public agent and dealer directory                              | P1       | In progress | `/dealers`; paginated active dealer profiles use editorial cards, branded initials avatars and a conditional identity badge for verified phone + current identity document; reduced-motion-aware pointer depth and loading/error/empty states; browser and API validation outstanding                                                                                                                                                                |
 
-WEB-30's public pages remain follow-on scope where not approved for launch;
-contact delivery is disabled by default until configured and approved.
+WEB-30's public pages remain follow-on scope where not approved for launch.
+Contact delivery remains disabled by default in new environments; the
+configured local environment is enabled and Resend acceptance was confirmed on
+2026-12-25.
 
 The requested admin identity-review workflow remains under WEB-17. Its portal
 and scoped API support review, rejection and disabled-by-default synthetic-data
@@ -80,6 +83,20 @@ and validation remain outstanding. WEB-31's consent and access boundaries are in
 [Enquiries and privacy](./features/enquiries-and-privacy.md). Neither item is
 approved for real-data processing by this plan; existing launch gates and
 change control still apply.
+
+## Demo promotion strip
+
+The public header includes a demo-only promotion ticker with localized links,
+pause control and reduced-motion support. It is mounted in the shared public
+layout so client-side route changes retain its animation. No production
+advertising or payment workflow is enabled.
+
+## Marketplace card interaction
+
+Public goods and service cards share the property card’s border and title
+hover treatments on the homepage and discovery pages. Titles and circular
+arrow links open the detail page, with visible keyboard focus outlines.
+The remaining card surface is not clickable.
 
 ## Current focus
 
@@ -119,7 +136,8 @@ remain gated by [launch readiness](./launch-readiness.md).
    finish WEB-03, WEB-04, WEB-06 and WEB-13 acceptance; complete WEB-05 and
    WEB-11 with runtime validation.
 2. **Seller/admin operations:** finish WEB-07 to WEB-10, WEB-14 to WEB-16 and
-   WEB-18 to WEB-20; keep WEB-17 blocked until evidence/legal gates pass.
+   WEB-18. WEB-19 and WEB-20 are complete. WEB-17 retains its evidence and
+   legal gates.
 3. **Expanded MVP verticals:** finish WEB-21, WEB-22, WEB-29 and WEB-30
    approval-ready flows; complete WEB-25/27/28 visual and responsive review.
 4. **Post-pilot:** do not start WEB-23 until
@@ -127,6 +145,91 @@ remain gated by [launch readiness](./launch-readiness.md).
    approved and operationally supported.
 
 ## Validation summary
+
+### Admin acceptance work
+
+WEB-19 and WEB-20 are complete for the implemented admin decision workflows.
+WEB-14, WEB-15, WEB-16 and WEB-18 retain the validation items listed in
+the status table.
+Listing and privacy queue status filters now clear safely to all statuses.
+Privacy status updates show a localized confirmation, and pagination remains
+available when a filtered page becomes empty after an update. Run
+`pnpm --filter web test:admin` for the focused queue and decision tests.
+
+The focused admin API HTTP tests and web type-check passed locally. Synthetic
+browser decisions for duplicate appeals and report/review moderation passed.
+Use synthetic data for the remaining checks, including password/session flows,
+scoped access and stored-photo gallery validation.
+
+Authenticated sidebar navigation was checked for all six areas. The privacy
+filter was cleared successfully and the catalog dialog rejected empty required
+fields. The listing queue now includes pending records without a submission
+audit event and shows an unavailable date for them. Both synthetic pending
+listings and a detail page were verified in the browser. A disposable-database
+integration test covers the missing-audit case.
+
+Development browser testing created and edited an inactive synthetic service
+category and submitted a rejection for the synthetic owner apartment with no
+photos. The UI confirmed both saves. The category remains inactive and the
+listing is rejected with a QA reason. No real account or identity decision was
+submitted.
+
+Report, review, duplicate candidate and appeal queues now use responsive case
+cards with accessible field labels. Moderation requires an explicit decision
+and reason. Browser checks verified populated cards, required-field feedback,
+and synthetic submissions for a not-duplicate decision, upheld appeal,
+dismissed report and rejected review. Each save showed confirmation and removed
+the record from its pending queue.
+Focused admin tests cover valid transitions and explicit decision selection.
+
+The local-only `node packages/db/scripts/seed-admin-qa.mjs` command creates
+fixed-ID synthetic records for these queues using the existing demo accounts
+and listings. It requires a loopback development database, preserves prior
+decisions on rerun, and requires the demo seed first. It also creates a
+passwordless synthetic support account and privacy request. Browser testing
+saved the request as In review and suspended then reactivated the test account.
+The user list now exposes status-change eligibility so unavailable actions are
+not offered for unverified accounts. The focused API integration tests cover
+both eligibility states.
+
+Further browser testing created and edited an inactive Pathankot locality and
+an inactive property type, including its supported purposes. A second
+synthetic listing was rejected after starting review. Its missing photos
+correctly disabled approval. The review panel now requires a loaded gallery
+with every image loaded and no observed image errors before offering publication, and asks for
+confirmation before submitting approval. The API remains authoritative for
+all publication prerequisites. Live gallery rendering and successful
+publication still require a listing with authorized stored photos.
+The session monitor now stops after expiry and clears cached admin queries
+before redirecting to sign-in. Focused tests cover expiry and retry after a
+temporary refresh failure.
+
+City-scoped Configuration grants now supply the authorized city choices when
+creating a locality. Global grants use country, state and city options from
+`country-state-city`, matching the API's catalog location validation. Changing
+country or state clears dependent selections. The API still checks
+scope on every write. Focused tests cover grant filtering and duplicate cities.
+The browser confirmed another edit to the inactive QA locality. Gallery tests
+cover image failure, refreshed URLs and late results from an older gallery.
+Browser verification with a city-only administrator and stored listing photos
+remains outstanding.
+
+Gallery readiness now tracks each photo in the current signed response.
+The inactive QA property type was saved with Lease added in the browser.
+
+Admin profile usernames are excluded from public profile lookup and the dealer
+directory. A regression test verifies that public lookup does not sign an
+administrator avatar.
+
+Seven isolated PostgreSQL integration suites passed for admin authorization,
+catalogs, dashboard, moderation, users, listing lifecycle and duplicate review.
+The duplicate comparison response now includes the declaration timestamp
+required by its contract, with coverage for both present and absent values.
+Account status changes now show a localized confirmation. The admin session
+monitor checks access without rotation on load, refreshes after resumed
+activity, and handles expired refresh sessions. Focused web tests cover expiry,
+network failure and disposal. Browser checks verified the account confirmation
+dialog's required reason and cancellation without changing an account.
 
 Local workspace checks on 2026-12-23 passed lint, type-check, production build
 and API tests (57 suites / 245 passed, 1 opt-in live R2 smoke skipped) plus
@@ -183,11 +286,20 @@ selection, ordering, deletion, revision/audit records, eligible public reads
 and scoped moderator reads. No implementation gap was found in the inspected
 WEB-03 code, so no feature code or API contract was changed.
 
-Public seller inventory remains out of scope: the approved public profile
-response has no listing collection and public listing discovery has no seller
-filter. Adding inventory would require a product/API scope decision or a new
-capability, so the profile continues to show only approved profile, business,
-capability and review information.
+Public seller inventory is now supported through a dedicated paginated profile
+listings endpoint. Its query scopes by username and shares public listing
+eligibility rules; the profile reuses the homepage `ListingCard`. Browser
+acceptance for populated, empty and failure states remains outstanding.
+
+Seller profile visual review on 2026-12-25 confirmed the populated dealer
+profile, exact public listing count, homepage cards, pagination and reviews at
+desktop size. The profile header now uses an editorial monogram layout and
+links to inventory, with the same semantic gradient hero treatment as the
+dealer directory. The avatar badge is shown only from the public verification
+boolean. Profiles without business details use the full content width for
+About. The owner route could not be reopened in Chrome after its local
+server connection dropped, so owner, mobile and dark-theme visual review remain
+outstanding.
 
 WEB-03 local web lint, type-check and formatting checks passed on 2026-12-24.
 The web package has no test script. Browser review on the running local app
@@ -244,3 +356,12 @@ management keeps draft creation available but disables review submission until
 current verified identity is confirmed, with a direct setup link. WEB-22 remains
 in progress while service draft mutations, moderation submission, and lead
 management acceptance remain outstanding.
+
+Responsive discovery filters on 2026-12-25 moved the property, goods and
+services search forms below the desktop breakpoint into a shared shadcn/Base UI
+bottom drawer with a filter trigger and active-filter count. Applying or
+clearing filters closes the drawer; validation errors remain visible inside it.
+Copy is localized in Punjabi, English and Hindi. Targeted web lint, type-check
+and formatting passed; full web lint still reports the pre-existing unused
+`CircleCheck` import in `dealer-card.tsx`. Browser validation at mobile and
+tablet widths remains outstanding.

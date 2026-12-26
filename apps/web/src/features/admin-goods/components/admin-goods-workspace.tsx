@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useState } from "react";
-import { ApiClientError } from "@repo/api-client";
-import type { AdminGoodsDecision, AdminGoodsQueueResponse } from "@repo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
+import { useId, useState } from "react";
+
+import { ApiClientError } from "@repo/api-client";
+import type { AdminGoodsDecision, AdminGoodsQueueResponse } from "@repo/contracts";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { formatInrAmount } from "@/lib/format-inr";
+
 import { adminGoodsApi } from "../lib/admin-goods-api";
 
 type GoodsItem = AdminGoodsQueueResponse["items"][number];
@@ -74,7 +76,9 @@ export function AdminGoodsWorkspace() {
           </Alert>
         )}
         {query.data?.items.length === 0 && (
-          <p className="rounded-lg border border-dashed border-border p-5 text-sm text-muted-foreground">{t("empty")}</p>
+          <p className="rounded-lg border border-dashed border-border p-5 text-sm text-muted-foreground">
+            {t("empty")}
+          </p>
         )}
         {query.data && query.data.items.length > 0 && (
           <div className="overflow-hidden rounded-lg border border-border/70">
@@ -96,7 +100,9 @@ export function AdminGoodsWorkspace() {
                       <p className="text-sm text-muted-foreground">
                         {goodsT(`categories.${item.categoryDetails.category}`)}
                       </p>
-                      <p className="break-all font-mono text-xs text-muted-foreground">{t("itemId", { id: item.id })}</p>
+                      <p className="break-all font-mono text-xs text-muted-foreground">
+                        {t("itemId", { id: item.id })}
+                      </p>
                     </TableCell>
                     <TableCell className="whitespace-normal">{item.seller.fullName}</TableCell>
                     <TableCell className="whitespace-normal">

@@ -2,12 +2,13 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { AdminServicesQuery, ServiceCategoryAdminResponse } from "@repo/contracts";
-import { serviceCategoryAdminCreateSchema } from "@repo/contracts";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
+
+import type { AdminServicesQuery, ServiceCategoryAdminResponse } from "@repo/contracts";
+import { serviceCategoryAdminCreateSchema } from "@repo/contracts";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   AlertDialog,
@@ -23,6 +24,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+import { adminConfigurationApi } from "../lib/admin-configuration-api";
 import {
   ActiveBadge,
   ActiveCheckbox,
@@ -31,7 +34,6 @@ import {
   FormFeedback,
   TextField,
 } from "./configuration-primitives";
-import { adminConfigurationApi } from "../lib/admin-configuration-api";
 
 const pageSize = 20;
 
@@ -49,6 +51,7 @@ export function ServiceCategoriesPanel() {
   const t = useTranslations("AdminConfiguration");
   const [page, setPage] = useState(1);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [catalogSaved, setCatalogSaved] = useState(false);
   const [selectedItem, setSelectedItem] = useState<ServiceCategoryAdminResponse | undefined>();
   const query = useQuery({
     queryKey: ["admin-configuration", "service-categories", page],
@@ -59,6 +62,7 @@ export function ServiceCategoriesPanel() {
 
   return (
     <CatalogPanel
+      saved={catalogSaved}
       title={t("serviceCategoriesTitle")}
       description={t("serviceCategoriesDescription")}
       query={query}
@@ -75,6 +79,7 @@ export function ServiceCategoriesPanel() {
         <Button
           type="button"
           onClick={() => {
+            setCatalogSaved(false);
             setSelectedItem(undefined);
             setDialogOpen(true);
           }}
@@ -100,6 +105,7 @@ export function ServiceCategoriesPanel() {
                   key={item.id}
                   item={item}
                   onEdit={() => {
+                    setCatalogSaved(false);
                     setSelectedItem(item);
                     setDialogOpen(true);
                   }}
@@ -128,7 +134,10 @@ export function ServiceCategoriesPanel() {
                     })
                 : adminConfigurationApi.createServiceCategory
             }
-            onSaved={() => setDialogOpen(false)}
+            onSaved={() => {
+              setCatalogSaved(true);
+              setDialogOpen(false);
+            }}
             onCancel={() => setDialogOpen(false)}
           />
         </DialogContent>

@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useState } from "react";
-import { ApiClientError } from "@repo/api-client";
-import type { AdminGoodsDuplicateDecision, AdminGoodsDuplicateListResponse } from "@repo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
+import { useId, useState } from "react";
+
+import { ApiClientError } from "@repo/api-client";
+import type { AdminGoodsDuplicateDecision, AdminGoodsDuplicateListResponse } from "@repo/contracts";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { goodsDisplayDetails } from "@/features/goods-public/lib/goods-display-details";
 import { formatInrAmount } from "@/lib/format-inr";
+
 import { adminGoodsDuplicatesApi } from "../lib/admin-goods-duplicates-api";
 
 type Pair = AdminGoodsDuplicateListResponse["items"][number];
@@ -111,10 +113,7 @@ export function AdminGoodsDuplicatesWorkspace() {
       {query.data && query.data.items.length > 0 && (
         <ul className="divide-y divide-border/70 border-y border-border/70">
           {query.data.items.map((pair) => (
-            <li
-              key={`${pair.source.id}-${pair.candidate.id}`}
-              className="min-w-0 space-y-5 py-6 first:pt-0 last:pb-0"
-            >
+            <li key={`${pair.source.id}-${pair.candidate.id}`} className="min-w-0 space-y-5 py-6 first:pt-0 last:pb-0">
               <p className="text-sm font-medium text-muted-foreground">
                 {pair.sameSeller ? t("sameSeller") : t("differentSellers")}
               </p>

@@ -1,14 +1,16 @@
 "use client";
 
-import { buttonVariants } from "@/components/ui/button";
-import { publicListingQuerySchema } from "@repo/contracts";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { State } from "country-state-city";
 import { Bookmark, MapPin, Search } from "lucide-react";
-import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useQueryStates } from "nuqs";
-import { useMemo, useState, type FormEvent } from "react";
+import { type FormEvent, useMemo, useState } from "react";
+
+import { publicListingQuerySchema } from "@repo/contracts";
+import { buttonVariants } from "@/components/ui/button";
+
 import { ListingResults } from "./components/listing-results";
 import { ListingSearchForm } from "./components/listing-search-form";
 import { PublicPageLayout } from "./components/public-page-layout";
@@ -17,9 +19,9 @@ import { getLocalities, getPropertyTypes, searchPublicListings } from "./lib/lis
 import {
   defaultFilters,
   isPurpose,
-  searchParsers,
   type SearchFilterErrors,
   type SearchFilters,
+  searchParsers,
 } from "./lib/search-state";
 
 export function ListingsPage() {
@@ -95,7 +97,7 @@ function ListingsPageContent({ urlFilters, setUrlFilters }: ListingsPageContentP
     setValidationError(false);
   }
 
-  function submitSearch(event: FormEvent<HTMLFormElement>) {
+  function submitSearch(event: FormEvent<HTMLFormElement>): boolean {
     event.preventDefault();
     const candidate = publicListingQuerySchema.safeParse(toListingQueryInput(filters, 1));
 
@@ -103,7 +105,7 @@ function ListingsPageContent({ urlFilters, setUrlFilters }: ListingsPageContentP
       const errors = searchFilterErrors(candidate.error.issues);
       setFilterErrors(errors);
       setValidationError(Object.keys(errors).length === 0);
-      return;
+      return false;
     }
 
     setValidationError(false);
@@ -121,6 +123,7 @@ function ListingsPageContent({ urlFilters, setUrlFilters }: ListingsPageContentP
       bedrooms: filters.bedrooms,
       sort: filters.sort,
     });
+    return true;
   }
 
   function clearSearch() {
@@ -193,6 +196,7 @@ function ListingsPageContent({ urlFilters, setUrlFilters }: ListingsPageContentP
 
       <ListingSearchForm
         filters={filters}
+        appliedFilters={urlFilters}
         onChange={updateFilter}
         onSubmit={submitSearch}
         onClear={clearSearch}

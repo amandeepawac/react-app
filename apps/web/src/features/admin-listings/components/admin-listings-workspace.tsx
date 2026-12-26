@@ -1,12 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import type { AdminListingQueueQuery, AdminListingQueueResponse } from "@repo/contracts";
-import { ApiClientError } from "@repo/api-client";
 import { ArrowUpRightIcon } from "lucide-react";
+import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
+
+import { ApiClientError } from "@repo/api-client";
+import type { AdminListingQueueQuery, AdminListingQueueResponse } from "@repo/contracts";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,9 @@ import {
 } from "@/components/ui/combobox";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
 import { adminListingsApi } from "../lib/admin-listings-api";
+import { parseListingQueueFilter } from "../lib/listing-queue-filter";
 
 const pageSize = 20;
 const maximumPage = 10_000;
@@ -119,7 +122,7 @@ function StatusFilter({
       <Combobox<{ value: string; label: string }>
         items={options}
         value={options.find((option) => option.value === value) ?? null}
-        onValueChange={(option) => onChange(parseStatusFilter(option?.value ?? ""))}
+        onValueChange={(option) => onChange(parseListingQueueFilter(option?.value ?? ""))}
         itemToStringLabel={(option) => option.label}
         isItemEqualToValue={(left, right) => left.value === right.value}
       >
@@ -157,7 +160,9 @@ function ListingQueueRow({ item }: { item: QueueItem }) {
         {[item.locality, item.cityName, item.stateCode, item.countryCode].filter(Boolean).join(", ")}
       </TableCell>
       <TableCell className="whitespace-normal">
-        {t("submittedAt", { date: new Date(item.submittedAt).toLocaleString(locale) })}
+        {item.submittedAt
+          ? t("submittedAt", { date: new Date(item.submittedAt).toLocaleString(locale) })
+          : t("submissionDateUnavailable")}
       </TableCell>
       <TableCell>
         <Badge variant={item.status === "PENDING_REVIEW" ? "secondary" : "outline"}>
@@ -247,9 +252,4 @@ function errorTranslationKey(error: unknown): "permissionRequired" | "queueLoadF
     return "permissionRequired";
   }
   return "queueLoadFailed";
-}
-
-function parseStatusFilter(value: string): QueueStatus | "ALL" {
-  if (value === "ALL" || value === "PENDING_REVIEW" || value === "UNDER_REVIEW") return value;
-  throw new Error("Unsupported listing moderation filter.");
 }

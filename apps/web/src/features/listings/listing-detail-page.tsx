@@ -1,18 +1,20 @@
+import { ArrowLeft, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, MapPin } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
-import { PublicPageLayout } from "./components/public-page-layout";
-import { ListingGallery } from "./components/listing-gallery";
-import { PublicStructuredData } from "./components/public-structured-data";
-import { ListingEnquiryDialog } from "./components/listing-enquiry-dialog";
-import { ListingDuplicateReportDialog } from "./components/listing-duplicate-report-dialog";
 import { ListingReviewForm } from "@/features/reviews/components/listing-review-form";
 import { PublicReviewList } from "@/features/reviews/components/public-review-list";
 import { CreateViewingRequestControl } from "@/features/viewing-requests";
+
+import { ListingDuplicateReportDialog } from "./components/listing-duplicate-report-dialog";
+import { ListingEnquiryDialog } from "./components/listing-enquiry-dialog";
+import { ListingGallery } from "./components/listing-gallery";
+import { PublicPageLayout } from "./components/public-page-layout";
+import { PublicStructuredData } from "./components/public-structured-data";
 import { formatListingPrice } from "./lib/format-price";
 import { loadPublicListing } from "./lib/public-page-data";
 
@@ -249,7 +251,7 @@ export async function ListingDetailPage({ slug }: { slug: string }) {
                 <>
                   <p className="font-medium wrap-anywhere">{listing.seller.fullName}</p>
                   <Link
-                    href={`/sellers/${encodeURIComponent(listing.seller.username)}`}
+                    href={`/dealers/${encodeURIComponent(listing.seller.username)}`}
                     className={buttonVariants({ variant: "secondary", className: "w-full" })}
                   >
                     {t("viewSeller")}

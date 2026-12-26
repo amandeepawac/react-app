@@ -2,11 +2,12 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { AdminPropertyTypeCreate, AdminPropertyTypeResponse } from "@repo/contracts";
-import { adminPropertyTypeCreateSchema } from "@repo/contracts";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
+
+import type { AdminPropertyTypeCreate, AdminPropertyTypeResponse } from "@repo/contracts";
+import { adminPropertyTypeCreateSchema } from "@repo/contracts";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -22,8 +23,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ActiveBadge, ActiveCheckbox, CatalogPanel, FormActions, FormFeedback } from "./configuration-primitives";
+
 import { adminConfigurationApi } from "../lib/admin-configuration-api";
+import { ActiveBadge, ActiveCheckbox, CatalogPanel, FormActions, FormFeedback } from "./configuration-primitives";
 
 const pageSize = 20;
 const listingPurposes = ["SALE", "RENT", "LEASE", "PG"] as const;
@@ -32,6 +34,7 @@ export function PropertyTypesPanel() {
   const t = useTranslations("AdminConfiguration");
   const [page, setPage] = useState(1);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [catalogSaved, setCatalogSaved] = useState(false);
   const [selectedItem, setSelectedItem] = useState<AdminPropertyTypeResponse | undefined>();
   const query = useQuery({
     queryKey: ["admin-configuration", "property-types", page],
@@ -42,6 +45,7 @@ export function PropertyTypesPanel() {
 
   return (
     <CatalogPanel
+      saved={catalogSaved}
       title={t("propertyTypesTitle")}
       description={t("propertyTypesDescription")}
       query={query}
@@ -55,6 +59,7 @@ export function PropertyTypesPanel() {
         <Button
           type="button"
           onClick={() => {
+            setCatalogSaved(false);
             setSelectedItem(undefined);
             setDialogOpen(true);
           }}
@@ -81,6 +86,7 @@ export function PropertyTypesPanel() {
                   key={item.id}
                   item={item}
                   onEdit={() => {
+                    setCatalogSaved(false);
                     setSelectedItem(item);
                     setDialogOpen(true);
                   }}
@@ -110,7 +116,10 @@ export function PropertyTypesPanel() {
                     })
                 : adminConfigurationApi.createPropertyType
             }
-            onSaved={() => setDialogOpen(false)}
+            onSaved={() => {
+              setCatalogSaved(true);
+              setDialogOpen(false);
+            }}
             onCancel={() => setDialogOpen(false)}
           />
         </DialogContent>

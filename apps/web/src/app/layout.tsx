@@ -1,15 +1,16 @@
 import "./globals.css";
 
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
-import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
+
 import { QueryProvider } from "@/components/providers/query-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Toaster } from "@/components/ui/toast";
+import { cn } from "@/lib/utils";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const geistMono = Geist_Mono({
@@ -28,6 +29,17 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Property Portal",
     description: t("description"),
+    icons: {
+      icon: [
+        { url: "/brand/favicon.ico", type: "image/x-icon", sizes: "any" },
+        { url: "/brand/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+        { url: "/brand/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+        { url: "/brand/android-chrome-192x192.png", type: "image/png", sizes: "192x192" },
+        { url: "/brand/android-chrome-512x512.png", type: "image/png", sizes: "512x512" },
+      ],
+      shortcut: "/brand/favicon.ico",
+      apple: [{ url: "/brand/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+    },
   };
 }
 

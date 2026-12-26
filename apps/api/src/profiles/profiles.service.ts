@@ -1,25 +1,38 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from "@nestjs/common";
+
 import type {
   CapabilitiesResponse,
   CapabilityInput,
   CreateProfileInput,
   ProfileResponse,
+  PublicDealerDirectoryQuery,
   UpdateProfileInput,
 } from "@repo/contracts";
+import { ProfileAvatarService } from "@/profiles/profile-avatar.service.js";
 import { PrismaProfilesRepository } from "@/profiles/repositories/prisma-profiles.repository.js";
 
 @Injectable()
 export class ProfilesService {
-  constructor(private readonly profiles: PrismaProfilesRepository) {}
+  constructor(
+    private readonly profiles: PrismaProfilesRepository,
+    private readonly avatars: ProfileAvatarService,
+  ) {}
 
   async getByUsername(username: string) {
     const profile = await this.profiles.findByUsername(username.toLowerCase());
 
-    if (!profile) {
+    if (!profile || profile.user.roles.some(({ role }) => role === "ADMIN")) {
       throw new NotFoundException("Profile not found");
     }
 
-    return this.toPublicProfile(profile);
+    const result = this.toPublicProfile(profile);
+    const isPublicSeller =
+      profile.user.status === "ACTIVE" &&
+      profile.user.deletedAt === null &&
+      !profile.user.roles.some(({ role }) => role === "ADMIN") &&
+      profile.user.roles.some(({ role }) => role === "OWNER" || role === "DEALER");
+    if (isPublicSeller) result.avatarUrl = await this.avatars.publicUrl(profile.userId, profile.profileImageKey);
+    return result;
   }
 
   async getMine(userId: string) {
@@ -30,6 +43,17 @@ export class ProfilesService {
     }
 
     return this.toPublicProfile(profile);
+  }
+
+  async listPublicDealers(query: PublicDealerDirectoryQuery) {
+    const { rows, hasMore } = await this.profiles.listPublicDealers(query);
+    const items = await Promise.all(
+      rows.map(async ({ userId, profileImageKey, ...profile }) => ({
+        ...profile,
+        avatarUrl: await this.avatars.publicUrl(userId, profileImageKey),
+      })),
+    );
+    return { items, page: query.page, pageSize: query.pageSize, hasMore };
   }
 
   async createOrReplace(userId: string, input: CreateProfileInput) {
@@ -107,8 +131,8 @@ export class ProfilesService {
   ): ProfileResponse {
     return {
       username: profile.username,
+      avatarUrl: null,
       fullName: profile.fullName,
-      profileImageKey: profile.profileImageKey,
       bio: profile.bio,
       location: {
         countryCode: profile.countryCode,
@@ -121,6 +145,12 @@ export class ProfilesService {
       businessType: profile.businessType,
       preferredLanguage: profile.preferredLanguage,
       capabilities: profile.user.roles.map(({ role }) => role).filter((role) => role !== "ADMIN"),
+      fullyVerified:
+        profile.user.status === "ACTIVE" &&
+        profile.user.deletedAt === null &&
+        profile.user.phoneVerificationStatus === "VERIFIED" &&
+        profile.user.phoneVerifiedAt !== null &&
+        profile.user.verifications.length > 0,
     };
   }
 }

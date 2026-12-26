@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useMutation } from "@tanstack/react-query";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
+
 import { ApiClientError } from "@repo/api-client";
 import { changePasswordSchema } from "@repo/contracts";
 import { FormPasswordInput } from "@/components/form/form-password-input";
@@ -90,11 +91,7 @@ export function ChangePasswordPage({
   return (
     <PageContainer className={pageClassName}>
       <WorkspacePageHeader title={t("title")} description={t("description")} />
-      <Card
-        className={
-          admin ? "w-full max-w-3xl rounded-xl border-border/70 bg-card shadow-none" : "w-full"
-        }
-      >
+      <Card className="w-full max-w-3xl rounded-xl border-border/70 bg-card shadow-none">
         <CardHeader>
           <CardTitle>{t("title")}</CardTitle>
           <CardDescription>{t("sessionNotice")}</CardDescription>

@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+
 import { cn } from "@/lib/utils";
+
 import { isPublicNavigationActive } from "./public-navigation-active";
 
 export function PublicNavigation() {
@@ -14,6 +16,7 @@ export function PublicNavigation() {
     { href: "/listings", label: t("properties") },
     { href: "/goods", label: t("goods") },
     { href: "/services", label: t("services") },
+    { href: "/dealers", label: t("dealers") },
   ] as const;
 
   return (

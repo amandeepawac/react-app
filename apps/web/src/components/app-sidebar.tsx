@@ -1,14 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import type { ComponentProps } from "react";
-import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
 import type { LucideIcon } from "lucide-react";
 import {
   BadgeCheck,
   BookmarkIcon,
-  Building2Icon,
   CalendarCheck,
   CalendarClockIcon,
   CircleX,
@@ -16,8 +11,8 @@ import {
   FilePenLine,
   LayoutDashboardIcon,
   MessageSquareText,
-  PackageIcon,
   PackageCheck,
+  PackageIcon,
   PhoneIcon,
   SearchIcon,
   SettingsIcon,
@@ -25,8 +20,13 @@ import {
   UserRoundIcon,
   WrenchIcon,
 } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import type { ComponentProps } from "react";
+
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { NavUser } from "@/components/nav-user";
-import { useAccountCapabilities } from "@/features/account/lib/use-account-capabilities";
 import {
   Sidebar,
   SidebarContent,
@@ -38,6 +38,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { useAccountCapabilities } from "@/features/account/lib/use-account-capabilities";
 
 const accountLinks = [
   { href: "/account", key: "account", icon: UserRoundIcon },
@@ -195,16 +196,12 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
       <SidebarHeader className="border-b border-sidebar-border/80 px-5 py-5">
         <Link
           href="/"
-          className="flex items-center gap-3 rounded-lg text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          aria-label={t("brand")}
+          className="flex flex-col items-start gap-2 rounded-lg text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
-            <Building2Icon className="size-4" aria-hidden="true" />
-          </span>
-          <span className="min-w-0">
-            <span className="block truncate font-heading text-lg font-medium tracking-tight">{t("brand")}</span>
-            <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-              {isSeller ? t("sellerWorkspace") : t("groupAccount")}
-            </span>
+          <BrandLogo className="h-12 w-24" />
+          <span className="block truncate text-xs text-muted-foreground">
+            {isSeller ? t("sellerWorkspace") : t("groupAccount")}
           </span>
         </Link>
       </SidebarHeader>

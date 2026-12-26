@@ -1,14 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { createPortal } from "react-dom";
-import { useSyncExternalStore } from "react";
-import { usePathname, useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
 import {
   BriefcaseBusiness,
-  CircleUserRound,
   House,
   LayoutDashboard,
   LogIn,
@@ -18,8 +12,15 @@ import {
   UserPlus,
   UserRound,
 } from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+
+import { isPublicNavigationActive } from "@/components/layout/public-navigation-active";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,11 +31,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Spinner } from "@/components/ui/spinner";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { isPublicNavigationActive } from "@/components/layout/public-navigation-active";
+import { AccountAvatar } from "@/features/account/components/account-avatar";
 import { authApi } from "@/features/auth/lib/auth-api";
 import { authSessionQueryKey, useAuthSessionQuery } from "@/features/auth/lib/use-auth-session-query";
-import { cn, getInitials } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const subscribeToPortalTarget = () => () => {};
 const getPortalTargetSnapshot = () => document.body;
@@ -92,15 +92,16 @@ export function SessionControls() {
   if (sessionQuery.data) {
     const user = sessionQuery.data.user;
     const displayName = user.profile?.fullName || user.email || t("accountMenu");
-    const initials = getInitials(user.profile?.fullName || user.email);
 
     return (
       <>
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="ghost" size="icon-lg" className="rounded-full" />}>
-            <Avatar className="size-8">
-              <AvatarFallback>{initials || <CircleUserRound className="size-4" aria-hidden="true" />}</AvatarFallback>
-            </Avatar>
+            <AccountAvatar
+              userId={user.roles.some((role) => role === "OWNER" || role === "DEALER") ? user.id : undefined}
+              name={displayName}
+              className="size-8"
+            />
             <span className="sr-only">{t("accountMenu")}</span>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -201,10 +202,7 @@ export function SessionControls() {
             <Menu className="size-5" aria-hidden="true" />
             <span className="sr-only">{t("openMenu")}</span>
           </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="end"
-            className="w-56 rounded-xl border-border/70 bg-popover p-2 shadow-lg"
-          >
+          <DropdownMenuContent align="end" className="w-56 rounded-xl border-border/70 bg-popover p-2 shadow-lg">
             <DropdownMenuItem
               className={homeActive ? "bg-accent text-accent-foreground underline" : ""}
               render={<Link href="/" aria-current={homeActive ? "page" : undefined} />}

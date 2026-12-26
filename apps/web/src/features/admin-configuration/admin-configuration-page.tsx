@@ -1,13 +1,16 @@
 import { getTranslations } from "next-intl/server";
-import { WorkspacePageHeader } from "@/components/layout/workspace-page-header";
+
 import type { AdminAccessResponse } from "@repo/contracts";
+import { WorkspacePageHeader } from "@/components/layout/workspace-page-header";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getCurrentAdminAccess } from "@/features/admin-auth/lib/server-admin-auth-api";
+
 import {
-  AdminConfigurationWorkspace,
   type AdminConfigurationSection,
+  AdminConfigurationWorkspace,
 } from "./components/admin-configuration-workspace";
+import { getLocalityScopes } from "./lib/locality-scopes";
 
 type AdminGrant = AdminAccessResponse["grants"][number];
 
@@ -45,7 +48,11 @@ export async function AdminConfigurationPage({ section }: { section: AdminConfig
           <Alert>
             <AlertDescription>{t("authorizationNote")}</AlertDescription>
           </Alert>
-          <AdminConfigurationWorkspace section={section} canManageGlobalCatalog={canManageGlobalCatalog} />
+          <AdminConfigurationWorkspace
+            section={section}
+            canManageGlobalCatalog={canManageGlobalCatalog}
+            localityScopes={getLocalityScopes(access.grants)}
+          />
         </>
       )}
     </section>

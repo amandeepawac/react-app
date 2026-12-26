@@ -1,10 +1,11 @@
 import { Injectable } from "@nestjs/common";
-import { Prisma } from "@repo/db";
+
 import type { AdminListingQueueQuery, PublicListingQuery, SellerListingListQuery } from "@repo/contracts";
+import { Prisma } from "@repo/db";
 import { adminPermissionPredicate, type AdminPrincipal } from "@/admin/admin-authorization.js";
 import { ApplicationError } from "@/common/errors/application-error.js";
 import { PrismaService } from "@/infrastructure/database/prisma.service.js";
-import { scoreDuplicateCandidate, type DuplicateMatchListing } from "@/listings/duplicate-matching.js";
+import { type DuplicateMatchListing, scoreDuplicateCandidate } from "@/listings/duplicate-matching.js";
 import { needsDuplicateRecheck } from "@/listings/duplicate-recheck.js";
 
 type VersionedMatchListing = DuplicateMatchListing & { duplicateMatchRevision: number };
@@ -20,7 +21,7 @@ interface AdminListingQueueRow {
   stateCode: string;
   cityName: string;
   locality: string | null;
-  submittedAt: Date;
+  submittedAt: Date | null;
 }
 
 const sellerListingStatusesByGroup = {
@@ -56,7 +57,7 @@ export interface AdminListingReviewRow {
   identityVerified: boolean;
   authorityAttestedAt: Date | null;
   authorityStatus: "PENDING" | "UNDER_REVIEW" | "APPROVED" | "REJECTED" | "REVOKED" | "EXPIRED" | null;
-  submittedAt: Date;
+  submittedAt: Date | null;
 }
 
 interface ListingDecisionRow {
@@ -558,7 +559,7 @@ export class PrismaListingPublicationRepository {
         FROM "listings" AS listing
         JOIN "property_types" AS property_type ON property_type."id" = listing."property_type_id"
         LEFT JOIN "localities" AS locality ON locality."id" = listing."locality_id"
-        JOIN LATERAL (
+        LEFT JOIN LATERAL (
           SELECT audit."created_at"
           FROM "audit_logs" AS audit
           WHERE audit."entity_type" = 'LISTING' AND audit."entity_id" = listing."id"
@@ -569,7 +570,7 @@ export class PrismaListingPublicationRepository {
           AND listing."status" IN ('PENDING_REVIEW', 'UNDER_REVIEW')
           AND (${status ?? null}::listing_status IS NULL OR listing."status" = ${status ?? null}::listing_status)
           AND ${adminPermissionPredicate(principal, "LISTING_MODERATION", listingCity)}
-        ORDER BY submission."created_at" ASC, listing."id" ASC
+        ORDER BY submission."created_at" ASC NULLS LAST, listing."id" ASC
         LIMIT ${pageSize + 1} OFFSET ${(page - 1) * pageSize}
       `);
       await transaction.auditLog.create({
@@ -620,7 +621,7 @@ export class PrismaListingPublicationRepository {
         FROM "listings" AS listing
         JOIN "property_types" AS property_type ON property_type."id" = listing."property_type_id"
         LEFT JOIN "localities" AS locality ON locality."id" = listing."locality_id"
-        JOIN LATERAL (
+        LEFT JOIN LATERAL (
           SELECT audit."created_at"
           FROM "audit_logs" AS audit
           WHERE audit."entity_type" = 'LISTING' AND audit."entity_id" = listing."id"
@@ -973,6 +974,25 @@ export class PrismaListingPublicationRepository {
       skip: (query.page - 1) * query.pageSize,
       take: query.pageSize + 1,
     });
+  }
+
+  async listPublicForSeller(username: string, query: Pick<PublicListingQuery, "page" | "pageSize">) {
+    const now = new Date();
+    const where: Prisma.ListingWhereInput = {
+      ...publicListingWhere(now),
+      seller: { is: { status: "ACTIVE", deletedAt: null, profile: { is: { username } } } },
+    };
+    const [rows, totalCount] = await this.prisma.client.$transaction([
+      this.prisma.client.listing.findMany({
+        where,
+        select: publicListingSelect,
+        orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
+        skip: (query.page - 1) * query.pageSize,
+        take: query.pageSize + 1,
+      }),
+      this.prisma.client.listing.count({ where }),
+    ]);
+    return { rows, totalCount };
   }
 
   async findPublic(slug: string) {

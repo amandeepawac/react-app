@@ -7,11 +7,36 @@ export const profileUsernameSchema = z
   .max(80)
   .regex(/^[a-zA-Z0-9._-]+$/);
 const languageSchema = z.enum(["EN", "HI", "PA"]);
+const profileDirectoryPagination = {
+  page: z.coerce.number().int().min(1).max(10_000).default(1),
+  pageSize: z.coerce.number().int().min(1).max(50).default(20),
+};
+
+export const publicDealerDirectoryQuerySchema = z.strictObject(profileDirectoryPagination);
+export const publicDealerDirectoryItemSchema = z.strictObject({
+  username: z.string(),
+  avatarUrl: z.string().url().nullable(),
+  fullName: z.string(),
+  bio: z.string().nullable(),
+  cityName: z.string(),
+  stateName: z.string(),
+  businessName: z.string().nullable(),
+  businessType: z.string().nullable(),
+  fullyVerified: z.boolean(),
+});
+export const publicDealerDirectoryResponseSchema = z.strictObject({
+  items: z.array(publicDealerDirectoryItemSchema),
+  page: z.number().int().min(1),
+  pageSize: z.number().int().min(1),
+  hasMore: z.boolean(),
+});
+export type PublicDealerDirectoryQuery = z.infer<typeof publicDealerDirectoryQuerySchema>;
+export type PublicDealerDirectoryItem = z.infer<typeof publicDealerDirectoryItemSchema>;
+export type PublicDealerDirectoryResponse = z.infer<typeof publicDealerDirectoryResponseSchema>;
 
 export const createProfileSchema = z.object({
   username: profileUsernameSchema,
   fullName: z.string().trim().min(1).max(160),
-  profileImageKey: z.string().trim().min(1).max(512).nullable().optional(),
   bio: z.string().trim().max(2000).nullable().optional(),
   countryCode: z.string().trim().length(2).toUpperCase(),
   countryName: z.string().trim().min(1).max(120),
@@ -44,8 +69,8 @@ export const removeCapabilitySchema = z.object({
 
 export const profileResponseSchema = z.object({
   username: z.string(),
+  avatarUrl: z.string().url().nullable(),
   fullName: z.string(),
-  profileImageKey: z.string().nullable(),
   bio: z.string().nullable(),
   location: z.object({
     countryCode: z.string(),
@@ -58,6 +83,7 @@ export const profileResponseSchema = z.object({
   businessType: z.string().nullable(),
   preferredLanguage: languageSchema,
   capabilities: z.array(z.enum(["OWNER", "DEALER", "SERVICE_PROVIDER"])),
+  fullyVerified: z.boolean(),
 });
 
 export const capabilitiesResponseSchema = z.object({
@@ -69,3 +95,10 @@ export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 export type CapabilityInput = z.infer<typeof activateCapabilitySchema>;
 export type ProfileResponse = z.infer<typeof profileResponseSchema>;
 export type CapabilitiesResponse = z.infer<typeof capabilitiesResponseSchema>;
+
+export const MAX_AVATAR_BYTES = 1_000_000;
+
+export const profileAvatarResponseSchema = z.strictObject({
+  url: z.url().nullable(),
+});
+export type ProfileAvatarResponse = z.infer<typeof profileAvatarResponseSchema>;

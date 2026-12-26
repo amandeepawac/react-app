@@ -80,6 +80,9 @@ cookies back. Browser code must not construct API URLs or hold API tokens.
   30-day absolute sessions. Codes expire after 10 minutes, are stored hashed,
   are single-use and are invalidated by account/role changes. Password-only
   login and regular refresh cannot be used for admin sessions.
+- `GET /auth/admin/session` returns the current administrator's session user
+  with `no-store` caching. It requires a valid admin access token and does not
+  rotate credentials or extend the idle deadline.
 - `GET /admin/access/me` returns current grants but is informational. Every
   admin operation checks active session, permission, expiry and location scope
   in the database operation. City grants do not authorize global-only actions;
@@ -90,10 +93,23 @@ cookies back. Browser code must not construct API URLs or hold API tokens.
 
 ## Profiles and phone verification
 
-- Profiles: `GET /profiles/me`, `GET /profiles/:username`, `PUT`/`PATCH
+- Profiles: `GET /profiles?page=&pageSize=` lists active public dealer profiles;
+  `GET /profiles/:username/listings?page=&pageSize=` lists only that profile's
+  currently eligible public properties and returns an exact `totalCount`;
+  `GET /profiles/me`, `GET /profiles/:username`, `PUT`/`PATCH
 /profiles/me`, `POST`/`DELETE /profiles/me/capabilities`. Public profile
   responses expose only public profile fields, not contact details, storage
-  keys or verification evidence.
+  keys or verification evidence. Profile and dealer directory responses
+  include `fullyVerified` only for active accounts with a currently verified
+  phone and a current, unexpired identity check; no phone or document details
+  are returned. Seller inventory uses the same published, undeleted,
+  unexpired listing and active-seller eligibility as public listing discovery.
+- `GET` / `POST` / `DELETE /profiles/me/avatar` reads, uploads or removes
+  the signed-in owner/dealer's avatar. Upload accepts one multipart `file`
+  in JPEG, PNG or WebP format up to 1 MB (1,000,000 bytes). The API strips metadata and stores
+  a resized JPEG in private R2 storage. Responses contain a short-lived signed
+  URL or null. `GET /profiles/:username/avatar` returns a signed URL for an
+  active seller's public avatar, or null.
 - Capabilities are `OWNER`, `DEALER` and `SERVICE_PROVIDER`. Removal is audited
   and rejected while it would strand active or in-review seller/provider
   content (pending/under-review/published/paused listings, or pending/published
@@ -211,6 +227,9 @@ cookies back. Browser code must not construct API URLs or hold API tokens.
   identity, seller declaration (or approved legacy evidence for historical
   submissions) and image prerequisites. Rejection requires a reason and
   is audited. Review reads/decisions are audited.
+  Queue and review responses return `submittedAt: null` when a historical or
+  synthetic listing has no submission audit event. Such listings remain visible
+  to authorized moderators; publication requirements still apply.
 - **Duplicate review:** `POST /listings/:id/duplicate-reports` accepts an
   optional description (up to 2,000 chars) for eligible published listings and
   rejects the owner; reports are recorded with audit. On submission, candidate
@@ -372,8 +391,10 @@ Goods use separate persistence and contracts from property listings.
 message }`, returns success only after Resend accepts the message and is
   limited to 5 requests per IP/minute. Configure `RESEND_API_KEY`,
   `EMAIL_FROM`, `CONTACT_ADMIN_EMAIL` and `CONTACT_FORM_ENABLED=true` only after
-  privacy/legal approval. Messages are not persisted or retried; timeout
-  outcomes can be uncertain.
+  privacy/legal approval. Contact delivery is enabled in the configured local
+  environment; successful Resend acceptance was confirmed on 2026-12-25. Fresh
+  environments keep the feature disabled by default. Messages are not
+  persisted or retried; timeout outcomes can be uncertain.
 - **Payments:** Schema models exist, but payment/subscription APIs and customer
   workflows are not implemented (post-pilot).
 

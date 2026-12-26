@@ -1,30 +1,42 @@
-import { Controller, HttpCode, HttpStatus, Post, Req, Res, UnauthorizedException, UseGuards } from "@nestjs/common";
-import { Throttle, ThrottlerGuard } from "@nestjs/throttler";
-import { ApiCookieAuth, ApiOperation, ApiTags, ApiUnauthorizedResponse } from "@nestjs/swagger";
 import {
-  adminLoginSchema,
-  adminRefreshSchema,
-  changePasswordSchema,
-  emailSchemaBody,
-  loginSchema,
-  registerSchema,
-  resetPasswordSchema,
-  tokenSchema,
-  messageResponseSchema,
-  sessionResponseSchema,
-  type AdminLoginInput,
-  type AdminRefreshInput,
-  type ChangePasswordInput,
-  type EmailInput,
-  type LoginInput,
-  type MessageResponse,
-  type RegisterInput,
-  type ResetPasswordInput,
-  type SessionResponse,
-  type TokenInput,
-} from "@repo/contracts";
+  Controller,
+  Get,
+  Header,
+  HttpCode,
+  HttpStatus,
+  Post,
+  Req,
+  Res,
+  UnauthorizedException,
+  UseGuards,
+} from "@nestjs/common";
+import { ApiCookieAuth, ApiOperation, ApiTags, ApiUnauthorizedResponse } from "@nestjs/swagger";
+import { Throttle, ThrottlerGuard } from "@nestjs/throttler";
 import type { Request, Response } from "express";
-import { ApiValidatedBody, ApiZodResponse } from "@/common/swagger/schema-decorators.js";
+
+import {
+  type AdminLoginInput,
+  adminLoginSchema,
+  type AdminRefreshInput,
+  adminRefreshSchema,
+  type ChangePasswordInput,
+  changePasswordSchema,
+  type EmailInput,
+  emailSchemaBody,
+  type LoginInput,
+  loginSchema,
+  type MessageResponse,
+  messageResponseSchema,
+  type RegisterInput,
+  registerSchema,
+  type ResetPasswordInput,
+  resetPasswordSchema,
+  type SessionResponse,
+  sessionResponseSchema,
+  type TokenInput,
+  tokenSchema,
+} from "@repo/contracts";
+import { AccessTokenGuard } from "@/auth/access-token.guard.js";
 import {
   ACCESS_TOKEN_COOKIE,
   ACCESS_TOKEN_TTL_SECONDS,
@@ -32,15 +44,24 @@ import {
   REFRESH_TOKEN_TTL_MS,
 } from "@/auth/auth.constants.js";
 import { AuthService } from "@/auth/auth.service.js";
-import { AccessTokenGuard } from "@/auth/access-token.guard.js";
-import { CurrentUser } from "@/auth/current-user.decorator.js";
 import type { AuthPrincipal } from "@/auth/auth.types.js";
+import { CurrentUser } from "@/auth/current-user.decorator.js";
+import { ApiValidatedBody, ApiZodResponse } from "@/common/swagger/schema-decorators.js";
 
 @Controller("auth")
 @UseGuards(ThrottlerGuard)
 @ApiTags("Authentication")
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
+
+  @Get("admin/session")
+  @UseGuards(AccessTokenGuard)
+  @Header("Cache-Control", "no-store")
+  @ApiCookieAuth("access-token")
+  @ApiZodResponse(sessionResponseSchema)
+  getAdminSession(@CurrentUser() principal: AuthPrincipal): Promise<SessionResponse> {
+    return this.authService.getAdminSession(principal);
+  }
 
   @Post("register")
   @ApiOperation({

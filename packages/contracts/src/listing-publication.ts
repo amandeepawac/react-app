@@ -100,7 +100,7 @@ const adminListingQueueItemSchema = z.strictObject({
   stateCode: z.string(),
   cityName: z.string(),
   locality: z.string().nullable(),
-  submittedAt: z.iso.datetime(),
+  submittedAt: z.iso.datetime().nullable(),
 });
 export const adminListingQueueResponseSchema = z.strictObject({
   items: z.array(adminListingQueueItemSchema),
@@ -134,7 +134,7 @@ export const adminListingReviewResponseSchema = z.strictObject({
   identityVerified: z.boolean(),
   authorityAttestedAt: z.iso.datetime().nullable(),
   authorityStatus: z.enum(["PENDING", "UNDER_REVIEW", "APPROVED", "REJECTED", "REVOKED", "EXPIRED"]).nullable(),
-  submittedAt: z.iso.datetime(),
+  submittedAt: z.iso.datetime().nullable(),
 });
 export const adminListingDecisionResponseSchema = z.strictObject({
   id: z.uuid(),
@@ -241,6 +241,13 @@ export const publicListingListResponseSchema = z.strictObject({
   pageSize: z.number().int().min(1),
   hasMore: z.boolean(),
 });
+
+export const publicSellerListingQuerySchema = z.strictObject({ ...pagination });
+export const publicSellerListingListResponseSchema = publicListingListResponseSchema.extend({
+  totalCount: z.number().int().nonnegative(),
+});
+export type PublicSellerListingQuery = z.infer<typeof publicSellerListingQuerySchema>;
+export type PublicSellerListingListResponse = z.infer<typeof publicSellerListingListResponseSchema>;
 export const publicListingResponseSchema = publicListingSummarySchema.extend({
   description: z.string(),
   seller: z

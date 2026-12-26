@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { City, Country, State } from "country-state-city";
+import { CircleDollarSign, type LucideIcon, MapPin, Package, SlidersHorizontal } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { CircleDollarSign, MapPin, Package, SlidersHorizontal, type LucideIcon } from "lucide-react";
+import { useEffect, useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
+
 import { ApiClientError } from "@repo/api-client";
 import {
-  goodsDraftInputSchema,
   type GoodsCategoryListResponse,
   type GoodsDraftInput,
+  goodsDraftInputSchema,
   type GoodsDraftResponse,
 } from "@repo/contracts";
 import { FormCombobox } from "@/components/form/form-combobox";
@@ -23,8 +24,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
 import { isOwnFormFieldName } from "@/lib/is-own-form-field-name";
+
 import { goodsApi } from "../lib/goods-api";
-import { goodsFormInput, goodsFormValues, type GoodsFormValues } from "../lib/goods-form";
+import { goodsFormInput, type GoodsFormValues, goodsFormValues } from "../lib/goods-form";
 
 function withCurrentOption(options: FormOption[], value: string): FormOption[] {
   return value && !options.some((option) => option.value === value) ? [{ value, label: value }, ...options] : options;
@@ -137,9 +139,7 @@ export function GoodsDraftForm({
 
   const isVehicle = ["CARS", "MOTORCYCLES_SCOOTERS", "TRACTORS"].includes(category);
   return (
-    <Card
-      className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl border-border/80 bg-card shadow-none"
-    >
+    <Card className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl border-border/80 bg-card shadow-none">
       <CardHeader className="border-b border-border px-5 py-5 sm:px-7">
         <h2 className="font-heading text-2xl font-medium tracking-tight">{t(draft ? "edit" : "create")}</h2>
         <CardDescription>{t("formDescription")}</CardDescription>
