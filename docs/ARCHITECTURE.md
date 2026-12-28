@@ -83,8 +83,9 @@ infrastructure. The API uses:
   Security headers apply before Swagger UI as well; `X-Powered-By` is disabled
   and the global CSP removes broad directives (`frame-ancestors 'none'`,
   `worker-src 'none'`, `script-src-attr 'none'`). Swagger UI keeps
-  `style-src 'unsafe-inline'` only for its own bundled styles; docs routes are
-  expected to be restricted at the deployment boundary.
+  `style-src 'unsafe-inline'` only for its own bundled styles, and its inline
+  bootstrap script receives a per-response nonce. Docs routes are expected to
+  be restricted at the deployment boundary.
 - Swagger UI at `/api/v1/docs` and OpenAPI JSON at `/api/v1/docs-json`.
 - Redis-backed shared rate-limit storage outside local development and tests;
   local/test runs use process-local storage. Forwarded addresses are trusted
