@@ -95,11 +95,13 @@ See [API](./API.md) for routes, envelopes, authentication and feature rules.
 
 ## Authentication and authorization
 
-Regular users authenticate with HTTP-only cookie sessions using access/refresh
-tokens. Refresh rotation retains a stable database session ID; access tokens
-are bound to the live session, so revocation invalidates them. Database time
-enforces expiry: regular sessions have 30-day idle and absolute limits; admin
-sessions have a 24-hour idle limit and 30-day absolute limit.
+Regular users authenticate with email/password plus a six-digit emailed code
+and HTTP-only cookie sessions using access/refresh tokens. Refresh rotation
+retains a stable database session ID; access tokens are bound to the live
+session, so revocation invalidates them. Database time enforces expiry: regular
+sessions have 30-day idle and absolute limits; admin sessions have a 24-hour
+idle limit and 30-day absolute limit. Admin and regular sign-in codes are
+single-use, expire after 10 minutes and are stored as keyed hashes.
 
 Administrators use a separate email/password plus six-digit emailed-code flow.
 Admin routes check active session, permission, grant expiry and location scope
