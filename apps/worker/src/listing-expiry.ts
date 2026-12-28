@@ -1,8 +1,4 @@
-import {
-  appendOutboxEvent,
-  LISTING_MEDIA_CLEANUP_REQUESTED_EVENT,
-  type PrismaClient,
-} from "@repo/db";
+import { appendOutboxEvent, LISTING_MEDIA_CLEANUP_REQUESTED_EVENT, type PrismaClient } from "@repo/db";
 
 const EXPIRY_BATCH_SIZE = 500;
 

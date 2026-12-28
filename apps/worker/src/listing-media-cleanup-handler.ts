@@ -68,9 +68,7 @@ function cleanupEndpoint(raw: string, nodeEnv: string): string {
   return `${base.origin}/api/v1/internal/listing-media-cleanup`;
 }
 
-export function createListingMediaCleanupHandler(
-  options: CleanupHandlerOptions = {},
-): OutboxEventHandlers[string] {
+export function createListingMediaCleanupHandler(options: CleanupHandlerOptions = {}): OutboxEventHandlers[string] {
   return async (event) => {
     const { imageIds, mode } = parsePayload(event.payload);
     if (!UUID_PATTERN.test(event.aggregateId)) throw new Error("Invalid listing media cleanup aggregate");
@@ -82,18 +80,15 @@ export function createListingMediaCleanupHandler(
       throw new Error("Worker media cleanup API configuration is incomplete");
     }
 
-    const response = await (options.fetch ?? globalThis.fetch)(
-      cleanupEndpoint(apiBaseUrl, nodeEnv),
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${workerSecret}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ listingId: event.aggregateId, imageIds, mode }),
-        signal: AbortSignal.timeout(10_000),
+    const response = await (options.fetch ?? globalThis.fetch)(cleanupEndpoint(apiBaseUrl, nodeEnv), {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${workerSecret}`,
+        "Content-Type": "application/json",
       },
-    );
+      body: JSON.stringify({ listingId: event.aggregateId, imageIds, mode }),
+      signal: AbortSignal.timeout(10_000),
+    });
     if (!response.ok) {
       throw new Error(`Listing media cleanup API returned HTTP ${response.status}`);
     }

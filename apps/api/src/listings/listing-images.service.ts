@@ -8,12 +8,12 @@ import type { ListingImageListResponse } from "@repo/contracts";
 import type { ListingMediaCleanupMode } from "@repo/db";
 import { requireAdminPrincipal } from "@/admin/admin-authorization.js";
 import type { AuthPrincipal } from "@/auth/auth.types.js";
+import { PublicMediaService } from "@/infrastructure/storage/public-media.service.js";
 import {
   S3ObjectStorageService,
   type S3StorageLocation,
   validateS3StorageLocation,
 } from "@/infrastructure/storage/s3-object-storage.service.js";
-import { PublicMediaService } from "@/infrastructure/storage/public-media.service.js";
 import { PrismaListingImagesRepository } from "@/listings/repositories/prisma-listing-images.repository.js";
 
 export const MAX_LISTING_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -219,10 +219,7 @@ export class ListingImagesService {
     return imageIds.map((id) => ({ id, storageKey: `listing-images/${id}.jpg` }));
   }
 
-  private async performCleanup(
-    images: ListingImageStorageReference[],
-    mode: ListingMediaCleanupMode,
-  ): Promise<void> {
+  private async performCleanup(images: ListingImageStorageReference[], mode: ListingMediaCleanupMode): Promise<void> {
     if (images.length === 0) return;
     const publicKeys = images.map((image) => this.publicKey(image.storageKey));
     if (mode === "REMOVE_PUBLIC") {
@@ -291,11 +288,7 @@ export class ListingImagesService {
     }
   }
 
-  async processCleanupRequest(
-    listingId: string,
-    imageIds: string[],
-    mode: ListingMediaCleanupMode,
-  ): Promise<void> {
+  async processCleanupRequest(listingId: string, imageIds: string[], mode: ListingMediaCleanupMode): Promise<void> {
     try {
       if (!(await this.repository.shouldProcessMediaCleanup(listingId, mode))) return;
       await this.performCleanup(this.imageReferences(imageIds), mode);

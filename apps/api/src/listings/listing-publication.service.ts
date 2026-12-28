@@ -163,11 +163,8 @@ export class ListingPublicationService {
 
   async approve(principal: AuthPrincipal, id: string): Promise<AdminListingDecisionResponse> {
     const admin = requireAdminPrincipal(principal);
-    const row = await this.repository.approve(
-      admin,
-      id,
-      this.listingLifetimeDays(),
-      (listingId) => this.images.promoteListingImages(listingId),
+    const row = await this.repository.approve(admin, id, this.listingLifetimeDays(), (listingId) =>
+      this.images.promoteListingImages(listingId),
     );
     await this.images.removePrivateListingImages(row.id);
     return { ...row, reviewedAt: row.reviewedAt.toISOString() };
@@ -209,10 +206,8 @@ export class ListingPublicationService {
   }
 
   async confirmAvailability(userId: string, id: string): Promise<ListingLifecycleResponse> {
-    const row = await this.repository.confirmAvailability(
-      userId,
-      id,
-      (listingId) => this.images.promoteListingImages(listingId),
+    const row = await this.repository.confirmAvailability(userId, id, (listingId) =>
+      this.images.promoteListingImages(listingId),
     );
     await this.images.removePrivateListingImages(row.id);
     return this.toLifecycleResponse(row);

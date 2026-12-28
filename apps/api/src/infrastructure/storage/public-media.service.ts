@@ -120,9 +120,7 @@ export class PublicMediaService {
   }
 
   private validateKey(key: string): void {
-    if (
-      !/^(?:profile-avatars\/[0-9a-f-]{36}|published-listing-images)\/[0-9a-f-]{36}\.jpg$/i.test(key)
-    ) {
+    if (!/^(?:profile-avatars\/[0-9a-f-]{36}|published-listing-images)\/[0-9a-f-]{36}\.jpg$/i.test(key)) {
       throw new ServiceUnavailableException("Public media reference is invalid");
     }
   }

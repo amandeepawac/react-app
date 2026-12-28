@@ -1,10 +1,9 @@
 import "reflect-metadata";
 
 import { jest } from "@jest/globals";
+import { ConfigService } from "@nestjs/config";
 import { Test } from "@nestjs/testing";
 import request from "supertest";
-
-import { ConfigService } from "@nestjs/config";
 
 import { WorkerApiKeyGuard } from "@/auth/worker-api-key.guard.js";
 import { InternalListingMediaCleanupController } from "@/listings/internal-listing-media-cleanup.controller.js";
@@ -45,11 +44,7 @@ describe("internal listing media cleanup endpoint", () => {
       .set("Authorization", `Bearer ${secret}`)
       .send({ ...body, imageIds: [imageId, imageId] })
       .expect(400);
-    await request(app.getHttpServer())
-      .post(endpoint)
-      .set("Authorization", `Bearer ${secret}`)
-      .send(body)
-      .expect(204);
+    await request(app.getHttpServer()).post(endpoint).set("Authorization", `Bearer ${secret}`).send(body).expect(204);
 
     expect(images.processCleanupRequest).toHaveBeenCalledWith(listingId, [imageId], "REMOVE_ALL");
   });

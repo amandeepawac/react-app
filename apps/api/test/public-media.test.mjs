@@ -119,7 +119,10 @@ test("deletes public objects and purges their exact CDN URL", async () => {
 test("fails explicitly when cache-purge configuration is absent", async () => {
   const send = jest.spyOn(S3Client.prototype, "send").mockResolvedValue({});
   const storage = new S3ObjectStorageService();
-  const media = new PublicMediaService({ get: (name) => ({ ...settings, PUBLIC_MEDIA_CLOUDFLARE_API_TOKEN: "" })[name] }, storage);
+  const media = new PublicMediaService(
+    { get: (name) => ({ ...settings, PUBLIC_MEDIA_CLOUDFLARE_API_TOKEN: "" })[name] },
+    storage,
+  );
   try {
     await expect(media.remove(key)).rejects.toBeInstanceOf(ServiceUnavailableException);
     expect(send).toHaveBeenCalledTimes(1);

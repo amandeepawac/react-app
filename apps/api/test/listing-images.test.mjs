@@ -301,9 +301,7 @@ test("ignores stale private cleanup after the listing has been paused", async ()
 
 test("clears expired listing images and both storage copies before re-upload", async () => {
   const repository = {
-    clearForReupload: jest
-      .fn()
-      .mockResolvedValue([{ id: imageId, storageKey: `listing-images/${imageId}.jpg` }]),
+    clearForReupload: jest.fn().mockResolvedValue([{ id: imageId, storageKey: `listing-images/${imageId}.jpg` }]),
   };
   const storage = { remove: jest.fn().mockResolvedValue(undefined) };
   const media = { ...publicMedia, removeMany: jest.fn().mockResolvedValue(undefined) };

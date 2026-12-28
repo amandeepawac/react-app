@@ -203,7 +203,9 @@ describe("duplicate review and appeal HTTP boundaries", () => {
     const images = { restoreListingImages: jest.fn().mockResolvedValue(undefined) };
     const service = new ListingDuplicatesService(repository, images);
 
-    await expect(service.startReview(admin, candidateId, { listingId, reason: "credible match" })).resolves.toBe(listing);
+    await expect(service.startReview(admin, candidateId, { listingId, reason: "credible match" })).resolves.toBe(
+      listing,
+    );
     expect(repository.startReview).toHaveBeenCalledWith(admin, candidateId, {
       listingId,
       reason: "credible match",

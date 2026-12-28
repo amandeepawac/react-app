@@ -5,6 +5,7 @@ import { WorkerApiKeyGuard } from "@/auth/worker-api-key.guard.js";
 import { DatabaseModule } from "@/infrastructure/database/database.module.js";
 import { RateLimitModule } from "@/infrastructure/rate-limit/rate-limit.module.js";
 import { S3ObjectStorageModule } from "@/infrastructure/storage/s3-object-storage.module.js";
+import { InternalListingMediaCleanupController } from "@/listings/internal-listing-media-cleanup.controller.js";
 import { ListingAuthorizationsController } from "@/listings/listing-authorizations.controller.js";
 import { ListingAuthorizationsService } from "@/listings/listing-authorizations.service.js";
 import { ListingCatalogController } from "@/listings/listing-catalog.controller.js";
@@ -16,7 +17,6 @@ import { ListingEnquiriesController } from "@/listings/listing-enquiries.control
 import { ListingEnquiriesService } from "@/listings/listing-enquiries.service.js";
 import { ListingImagesController } from "@/listings/listing-images.controller.js";
 import { ListingImagesService } from "@/listings/listing-images.service.js";
-import { InternalListingMediaCleanupController } from "@/listings/internal-listing-media-cleanup.controller.js";
 import { ListingPublicationController } from "@/listings/listing-publication.controller.js";
 import { ListingPublicationService } from "@/listings/listing-publication.service.js";
 import { ListingReportsController } from "@/listings/listing-reports.controller.js";
