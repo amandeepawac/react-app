@@ -17,9 +17,7 @@ test("auth API uses shared contracts, JSON requests, and cookie credentials", as
     baseUrl: "https://api.example.test/api/v1",
     fetcher: async (url, init) => {
       requests.push({ url: String(url), init });
-      const data = String(url).endsWith("/auth/login")
-        ? session
-        : { message: "Accepted" };
+      const data = String(url).endsWith("/auth/login") ? session : { message: "Accepted" };
       return new Response(
         JSON.stringify({
           data,
@@ -78,9 +76,7 @@ test("auth API rejects invalid inputs before sending a request", async () => {
     }),
   );
 
-  assert.throws(() =>
-    auth.register({ email: "not-an-email", password: "short" }),
-  );
+  assert.throws(() => auth.register({ email: "not-an-email", password: "short" }));
   assert.throws(() => auth.loginWithCode({ email: "person@example.com", password: "password" }));
   assert.equal(requestCount, 0);
 });

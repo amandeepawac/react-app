@@ -23,8 +23,7 @@ export const authApi = {
     unwrapApiAction(await verifyEmailAction(input)),
   resendVerificationEmail: async (input: Parameters<typeof resendVerificationEmailAction>[0]) =>
     unwrapApiAction(await resendVerificationEmailAction(input)),
-  login: async (input: Parameters<typeof loginAction>[0]) =>
-    unwrapApiAction(await loginAction(input)),
+  login: async (input: Parameters<typeof loginAction>[0]) => unwrapApiAction(await loginAction(input)),
   loginWithCode: async (input: Parameters<typeof loginWithCodeAction>[0]) =>
     withSessionLock(async () => unwrapApiAction(await loginWithCodeAction(input))),
   getSession: async () => withSessionLock(async () => unwrapApiAction(await getSessionAction())),

@@ -231,7 +231,10 @@ test("regular session creation consumes a valid email code atomically", async ()
   await expect(repository.createRegularSession(...args)).rejects.toMatchObject({ code: "SESSION_INVALID" });
   expect(transaction.refreshToken.create).not.toHaveBeenCalled();
 
-  transaction.$queryRaw.mockReset().mockResolvedValueOnce([{ id: userId }]).mockResolvedValueOnce([{ userId }]);
+  transaction.$queryRaw
+    .mockReset()
+    .mockResolvedValueOnce([{ id: userId }])
+    .mockResolvedValueOnce([{ userId }]);
   await repository.createRegularSession(...args);
   expect(transaction.refreshToken.create).toHaveBeenCalledWith({
     data: expect.objectContaining({ isAdminSession: false }),

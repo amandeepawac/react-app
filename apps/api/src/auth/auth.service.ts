@@ -102,12 +102,13 @@ export class AuthService {
     const { user, signingSecret, passwordHash, email } = await this.authenticateUserPassword(emailInput, password);
     const code = randomInt(0, 1_000_000).toString().padStart(6, "0");
     const codeHash = loginCodeHash(signingSecret, "user", user.id, email, passwordHash, code);
+    const now = await this.authRepository.databaseTime();
     await this.authRepository.replaceLoginCode(
       user.id,
       email,
       passwordHash,
       codeHash,
-      new Date(Date.now() + LOGIN_CODE_TTL_MS),
+      new Date(now.getTime() + LOGIN_CODE_TTL_MS),
       false,
     );
     try {
@@ -182,12 +183,13 @@ export class AuthService {
     const { user, signingSecret, passwordHash, adminEmail } = await this.authenticateAdminPassword(email, password);
     const code = randomInt(0, 1_000_000).toString().padStart(6, "0");
     const codeHash = loginCodeHash(signingSecret, "admin", user.id, adminEmail, passwordHash, code);
+    const now = await this.authRepository.databaseTime();
     await this.authRepository.replaceAdminLoginCode(
       user.id,
       adminEmail,
       passwordHash,
       codeHash,
-      new Date(Date.now() + LOGIN_CODE_TTL_MS),
+      new Date(now.getTime() + LOGIN_CODE_TTL_MS),
     );
     try {
       await this.email.sendAdminLoginCode(adminEmail, code);
@@ -484,7 +486,9 @@ function loginCodeHash(
 }
 
 function loginAttemptIdentityHash(secret: string, accountType: "admin" | "user", email: string): string {
-  return createHmac("sha256", secret).update(JSON.stringify([accountType, email])).digest("hex");
+  return createHmac("sha256", secret)
+    .update(JSON.stringify([accountType, email]))
+    .digest("hex");
 }
 
 function hasAdminRole(user: { roles: { role: string }[] }): boolean {

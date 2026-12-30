@@ -8,7 +8,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { ApiClientError } from "@repo/api-client";
-import { type LoginInput, type LoginWithCodeInput, loginSchema, loginWithCodeSchema } from "@repo/contracts";
+import { type LoginInput, loginSchema, type LoginWithCodeInput, loginWithCodeSchema } from "@repo/contracts";
 import { FormInput } from "@/components/form/form-input";
 import { FormInputOTP } from "@/components/form/form-input-otp";
 import { FormPasswordInput } from "@/components/form/form-password-input";

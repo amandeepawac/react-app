@@ -3,8 +3,8 @@ import "reflect-metadata";
 import { jest } from "@jest/globals";
 
 import { contactMessageSchema } from "@repo/contracts";
-import { loginCodeEmail } from "@/auth/login-code-email.js";
 import { LOGIN_CODE_TTL_MS } from "@/auth/auth.constants.js";
+import { loginCodeEmail } from "@/auth/login-code-email.js";
 import { contactEmail } from "@/contact/contact-email.js";
 
 const send = jest.fn();

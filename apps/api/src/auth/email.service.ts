@@ -3,8 +3,8 @@ import { ConfigService } from "@nestjs/config";
 import { Resend } from "resend";
 
 import type { ContactMessage } from "@repo/contracts";
-import { loginCodeEmail } from "@/auth/login-code-email.js";
 import { LOGIN_CODE_TTL_MS } from "@/auth/auth.constants.js";
+import { loginCodeEmail } from "@/auth/login-code-email.js";
 import { verificationEmail } from "@/auth/verification-email.js";
 import { contactEmail } from "@/contact/contact-email.js";
 
