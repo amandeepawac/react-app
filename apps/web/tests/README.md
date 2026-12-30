@@ -38,22 +38,23 @@ the same demo password and the web and API use the same proxy secret from this
 file. Variables already set in a terminal take precedence over the file, so
 check for conflicting values before running these commands.
 
-Create an empty disposable database first. In a seed terminal at the project
-root, load its URL from the file and verify it targets that database before
-running either database command:
+Create an empty disposable PostgreSQL database with PostGIS available first.
+From the project root, run the setup script to validate the test URL, apply
+migrations, and seed master and demo data:
 
 ```powershell
-$testDatabaseUrl = node --env-file=.env.playwright -p "process.env.PLAYWRIGHT_TEST_DATABASE_URL"
-if ($LASTEXITCODE -ne 0) { throw "Could not load the test database URL." }
-$testDatabase = [uri]$testDatabaseUrl
-if ($testDatabase.Scheme -notin @("postgres", "postgresql") -or
-    $testDatabase.Host -notin @("localhost", "127.0.0.1", "::1", "[::1]") -or
-    $testDatabase.AbsolutePath -notmatch '_(playwright|e2e)$') {
-  throw "Use a local disposable database ending in _playwright or _e2e."
-}
-$env:DATABASE_URL = $testDatabaseUrl
-node --env-file=.env.playwright --run db:setup
-node --env-file=.env.playwright --run db:seed:demo
+node --run db:setup:playwright
+```
+
+The script uses `PLAYWRIGHT_TEST_DATABASE_URL` for the database commands,
+even if `DATABASE_URL` is already set. It rejects non-loopback URLs, names
+without the required suffix, and connection overrides. Existing terminal
+values for `PLAYWRIGHT_TEST_DATABASE_URL` and `DEMO_ACCOUNT_PASSWORD` still
+take precedence over `.env.playwright`; check them before running.
+
+Build the API and its workspace dependencies using the normal project setup:
+
+```powershell
 pnpm --filter api... build
 ```
 
