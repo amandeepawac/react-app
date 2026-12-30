@@ -45,7 +45,7 @@ test("goods filters reject invalid prices and preserve a keyword in the URL", as
   await page.getByLabel(en.GoodsPublic.minPrice).fill("2000");
   await page.getByLabel(en.GoodsPublic.maxPrice).fill("1000");
   await page.getByRole("button", { name: en.GoodsPublic.apply, exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText(en.GoodsPublic.invalidFilters);
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(en.GoodsPublic.invalidFilters);
   await expect(page).toHaveURL((url) => !url.searchParams.has("q"));
 
   await page.getByLabel(en.GoodsPublic.maxPrice).fill("3000");
@@ -72,7 +72,8 @@ test("clearing service filters removes their shareable URL state", async ({ page
   );
   await page.getByRole("button", { name: en.Services.clearFilters, exact: true }).click();
   await expect(page).toHaveURL(
-    (url) => !url.searchParams.has("categoryId") && !url.searchParams.has("localityId") && !url.searchParams.has("page"),
+    (url) =>
+      !url.searchParams.has("categoryId") && !url.searchParams.has("localityId") && !url.searchParams.has("page"),
   );
 });
 

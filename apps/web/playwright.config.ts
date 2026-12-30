@@ -37,7 +37,14 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
+      testIgnore: ["**/example.spec.ts", "**/protected-*.spec.ts"],
       use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "protected",
+      testMatch: "**/protected-*.spec.ts",
+      retries: 0,
+      use: { ...devices["Desktop Chrome"], trace: "off", screenshot: "off", video: "off" },
     },
 
     // {
