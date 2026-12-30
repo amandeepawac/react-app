@@ -7,12 +7,12 @@ Catalog and discovery API failures will cause dependent tests to fail.
 
 On the testing machine, start the app and its required services using the
 project's existing setup. The tests default to `http://localhost:3000`; set
-`PLAYWRIGHT_BASE_URL` to the web origin if it differs. Run from `apps/web`:
+`PLAYWRIGHT_BASE_URL` to the web origin if it differs. Run from the project root:
 
 ```powershell
-pnpm exec playwright test tests/public-pages.spec.ts tests/public-search.spec.ts
+pnpm test:web
 ```
 
 The existing Playwright configuration selects Chromium. Browser binaries must
 already be available on the testing machine. The generated `example.spec.ts`
-is not included in the command above.
+is excluded by the Playwright configuration because it tests an external site.
